@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import com.example.donacionsangre.R
 import com.example.donacionsangre.databinding.FragmentMainBinding
 import com.example.donacionsangre.network.Api
 import retrofit2.Call
@@ -25,7 +26,6 @@ class FragmentMain : Fragment() {
             override fun onResponse(call: Call<String>, response: Response<String>){
                 binding.mensaje.text = response.body()
             }
-
             override fun onFailure(call: Call<String>,t:Throwable){
                 binding.mensaje.text = " "
             }
