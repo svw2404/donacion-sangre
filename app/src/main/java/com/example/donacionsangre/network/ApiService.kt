@@ -1,18 +1,20 @@
 package com.example.donacionsangre.network
+import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import retrofit2.http.GET
 
 private const val BASE_URL = "http://192.168.16.90:8000/api/"
 private val retrofit = Retrofit.Builder()
-    .addConverterFactory(ScalarsConverterFactory.create())
+    .addConverterFactory(GsonConverterFactory.create())
     .baseUrl(BASE_URL)
     .build()
 
 interface ApiService {
     @GET("solicitudes")
-    fun getSolicitudes(): Call<String>
+    fun getSolicitudes(): Call<SolicitudesResponse>
 }
 
 object Api {

@@ -1,5 +1,25 @@
 <resources>
-    <string name="app_name">DonacionSangre</string>
+    <string name="app_name"></string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="affirmation1">08:00 - 21:00</string>
+    <string name="affirmation2">07:00 - 15:00</string>
+    <string name="affirmation3">07:00 - 18:00</string>
+    <string name="affirmation4">08:00 - 21:00</string>
+    <string name="affirmation5">Tte. Irrazabal c/ Mcal Estigarribia</string>
+    <string name="affirmation6">Av.Santisimo Sacramento</string>
+    <string name="affirmation7">Av. Gral Santos c/ Dr.Enrique de Gandia</string>
+    <string name="affirmation8">Av.Felix Bogado c/ Picuiba</string>
+    <string name="affirmation9">Av.Artigas c/ Concepcion Leyes de Chavez</string>
+    <string name="affirmation10">Pai Perez c/ Eligio Ayala</string>
+    <string name="affirmation11">Av.España c/ Padre Juan Pucheu</string>
+    <string name="affirmation12">Av.Republica Argentina c/ Encarnacion</string>
+    <string name="affirmation13">Meyerlab</string>
+    <string name="affirmation14">IPS Central</string>
+    <string name="affirmation15">IPS 12 de Junio</string>
+    <string name="affirmation16">Medicis</string>
+    <string name="affirmation17">La Costa</string>
+    <string name="affirmation18">Sanatorio San Roque</string>
+    <string name="affirmation19">Sanatorio Americano</string>
+    <string name="affirmation20">Sanatorio San Martin</string>
 </resources>
