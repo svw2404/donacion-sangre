@@ -36,8 +36,8 @@ class FragmentLogin : Fragment() {
         var msg: String
 
         binding.iniciarSesion.setOnClickListener{
-            if(validateEmail(binding.email.text.toString())){
-                var msg = "El email ingresado es: ${binding.email.text} y la password es: ${binding.contraseA.text}"
+            if(validateEmail(binding.email.editText?.text.toString())){
+                var msg = "El email ingresado es: ${binding.email.editText?.text} y la password es: ${binding.contraseA.editText?.text}"
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 println(msg)
             }else{
