@@ -24,7 +24,6 @@ class MainActivity : AppCompatActivity() {
            // supportActionBar?.title = "Donacion Sangre Paraguay"
             //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
 
-            //supportActionBar!!.setBackgroundDrawable(ColorDrawable(Color.parseColor("#146775")))
             supportFragmentManager.beginTransaction()
                 .replace(R.id.container, FragmentMapa.newInstance())
                 .commitNow()
@@ -47,6 +46,7 @@ class MainActivity : AppCompatActivity() {
 
 
 
+
                 } else if (itemId == R.id.Solicitud) {
                     selectedFragment = FragmentSolicitud()
                 } else if (itemId == R.id.Certificado) {
@@ -54,7 +54,13 @@ class MainActivity : AppCompatActivity() {
                 } else if (itemId == R.id.Perfil) {
 //                    selectedFragment = FragmentPerfil()
                  //  supportActionBar?.title = "Timba";  // provide compatibility to all the versions
+                    supportActionBar?.setCustomView(R.layout.action_bar);
+                    //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                    supportActionBar?.title = "Donacion Sangre Paraguay"
+                    //supportActionBar?.
+                    //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
                     selectedFragment = FragmentLogin()
+
                 }
                 if (selectedFragment != null) {
                     supportFragmentManager.beginTransaction()
