@@ -1,4 +1,5 @@
 package com.example.donacionsangre.network
+import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit
@@ -15,7 +16,10 @@ private val retrofit = Retrofit.Builder()
 interface ApiService {
     @GET("solicitudes")
     fun getSolicitudes(): Call<SolicitudesResponse>
+    @GET("locales")
+    fun getLocales(): Call<LocalesResponse>
 }
+
 
 object Api {
     val retrofitService: ApiService by lazy {
