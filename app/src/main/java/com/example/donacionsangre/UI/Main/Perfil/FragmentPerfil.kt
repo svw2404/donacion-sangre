@@ -26,6 +26,7 @@ class FragmentPerfil : Fragment() {
         var binding = FragmentPerfilBinding.inflate(inflater, container, false)
         var cambiarContra = FragmentCambiarContra()
         var login = FragmentLogin()
+        // var editarPerfil = FragmentEditarPerfil() (o como sea que le llames)
         binding.btnCambiarContra3.setOnClickListener{
             //abrir cambiar contra
             activity?.supportFragmentManager?.beginTransaction()
@@ -41,6 +42,16 @@ class FragmentPerfil : Fragment() {
                 ?.addToBackStack(null)
                 ?.commit();
         }
+
+        /*
+        descomentar este cuando agregues tu parte Sebas
+        binding.btnEditar4.setOnClickListener{
+            //abrir login
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, editarPerfil)
+                ?.addToBackStack(null)
+                ?.commit();
+        }*/
 
         return binding.root
     }
