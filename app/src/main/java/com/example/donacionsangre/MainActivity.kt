@@ -14,7 +14,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var tituloActionBar: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
                 } else if (itemId == R.id.Certificado) {
                     selectedFragment = FragmentCertificado()
                 } else if (itemId == R.id.Perfil) {
-                    selectedFragment = FragmentCambiarContra()
+                    selectedFragment = FragmentPerfil()
 //                    selectedFragment = FragmentPerfil()
                  //  supportActionBar?.title = "Timba";  // provide compatibility to all the versions
                     supportActionBar?.setCustomView(R.layout.action_bar);
@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
                     supportActionBar?.title = "Donacion Sangre Paraguay"
                     //supportActionBar?.
                     //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
-                    selectedFragment = FragmentLogin()
+                    //selectedFragment = FragmentLogin()
 
                 }
                 if (selectedFragment != null) {

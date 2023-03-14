@@ -8,6 +8,9 @@ import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificadoViewModel
+import com.example.donacionsangre.UI.Main.Login.FragmentLogin
+import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
+import com.example.donacionsangre.databinding.FragmentPerfilBinding
 
 
 class FragmentPerfil : Fragment() {
@@ -20,7 +23,26 @@ class FragmentPerfil : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_perfil, container, false)
+        var binding = FragmentPerfilBinding.inflate(inflater, container, false)
+        var cambiarContra = FragmentCambiarContra()
+        var login = FragmentLogin()
+        binding.btnCambiarContra3.setOnClickListener{
+            //abrir cambiar contra
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, cambiarContra)
+                ?.addToBackStack(null)
+                ?.commit();
+        }
+
+        binding.btnCerrarSesion3.setOnClickListener{
+            //abrir login
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, login)
+                ?.addToBackStack(null)
+                ?.commit();
+        }
+
+        return binding.root
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
