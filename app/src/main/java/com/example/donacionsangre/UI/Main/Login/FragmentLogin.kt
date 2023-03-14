@@ -52,7 +52,8 @@ class FragmentLogin : Fragment() {
                 println(msg)
             }
             //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-            viewModel.enviarDatosLogin()
+            //var obj = Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
         }
 
         return binding.root
