@@ -10,10 +10,10 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import com.example.donacionsangre.R
-import com.example.donacionsangre.databinding.ItemSolicitudBinding
+import com.example.donacionsangre.databinding.FragmentNuevaSolicitudBinding
 
 class FragmentNuevaSolicitud : Fragment() {
-    lateinit var binding: ItemSolicitudBinding
+    lateinit var binding: FragmentNuevaSolicitudBinding
     lateinit var context2: Context
 
     companion object {
@@ -26,7 +26,7 @@ class FragmentNuevaSolicitud : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = ItemSolicitudBinding.inflate(inflater, container, false)
+        binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
         val listaSangre = arrayOf("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
 
         var adaptador: ArrayAdapter<String> =
