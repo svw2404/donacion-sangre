@@ -1,13 +1,12 @@
 package com.example.donacionsangre
 
-import android.content.res.Resources.Theme
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
-import com.example.donacionsangre.UI.Main.Perfil.FragmentCambiarContra
+import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -34,7 +33,7 @@ class MainActivity : AppCompatActivity() {
                 } else if (itemId == R.id.Certificado) {
                     selectedFragment = FragmentCertificado()
                 } else if (itemId == R.id.Perfil) {
-                    selectedFragment = FragmentPerfil()
+                    selectedFragment = FragmentCambiarContra()
                 }
                 if (selectedFragment != null) {
                     supportFragmentManager.beginTransaction()
