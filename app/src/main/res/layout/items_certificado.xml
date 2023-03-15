@@ -5,11 +5,11 @@
     android:layout_width="match_parent"
     android:layout_gravity="center"
     android:background="@color/rojo"
-    android:layout_height="500dp">
+    android:layout_height="400dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="345dp"
-        android:layout_height="333dp"
+        android:layout_width="343dp"
+        android:layout_height="320dp"
         android:background="@drawable/border_recycler_view"
         tools:ignore="MissingConstraints"
         tools:layout_editor_absoluteX="33dp"
@@ -158,7 +158,7 @@
             android:textSize="23dp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.771"
+            app:layout_constraintHorizontal_bias="0.823"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
