@@ -1,12 +1,17 @@
 package com.example.donacionsangre.network
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
-import com.example.donacionsangre.UI.Main.Perfil.model.InfoResponse
+import com.example.donacionsangre.UI.Main.Perfil.model.Info
+
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.Headers
 import retrofit2.http.POST
 
 private const val BASE_URL = "http://192.168.16.90:8000/api/"
@@ -20,11 +25,11 @@ interface ApiService {
     fun getSolicitudes(): Call<SolicitudesResponse>
 
     @POST("editar-perfil/")
-    fun putInfo(): Call<EditarResponse>
+    fun putInfo(@Header("Authorization") authorization: String, @Body user: Editar): Call<EditarResponse>
 
 
     @GET("user/")
-    fun getInfoUsuario(): Call<InfoResponse>
+    fun getInfoUsuario(@Header("Authorization") authorization: String): Call<Info>
 }
 
 object Api {
