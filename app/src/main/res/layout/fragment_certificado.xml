@@ -7,17 +7,19 @@
     android:layout_height="match_parent"
     android:background="@color/rojo"
     android:padding="20dp"
+    android:layout_gravity="center"
     android:tag="FragmentCertificado"
     tools:context=".UI.Main.Certificado.FragmentCertificado">
+
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="381dp"
+        android:layout_width="378dp"
         android:layout_height="700dp"
         android:layout_gravity="top">
 
         <LinearLayout
             android:id="@+id/linearLayout"
-            android:layout_width="374dp"
-            android:layout_height="546dp"
+            android:layout_width="380dp"
+            android:layout_height="544dp"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -29,8 +31,8 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerviewCertificados"
-                android:layout_width="361dp"
-                android:layout_height="478dp"
+                android:layout_width="355dp"
+                android:layout_height="441dp"
                 android:background="@drawable/border_recycler_view"
                 android:scrollbars="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />

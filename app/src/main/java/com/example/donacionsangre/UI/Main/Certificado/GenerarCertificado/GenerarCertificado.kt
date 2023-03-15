@@ -5,10 +5,13 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.view.*
+import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.DatePicker
 import android.widget.EditText
 import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
 import com.example.donacionsangre.databinding.FragmentGenerarCertificadoBinding
@@ -20,15 +23,18 @@ class GenerarCertificado : Fragment() {
         fun newInstance() = GenerarCertificado()
     }
     private lateinit var viewModel: GenerarCertificadoViewModel
+    lateinit var binding: FragmentGenerarCertificadoBinding
     private lateinit var txtfecha: EditText
     private lateinit var dpfecha: DatePicker
     private lateinit var context4:Context
+    private lateinit var botongenerar: Button
+    val listaLocales= arrayListOf("")
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val binding= FragmentGenerarCertificadoBinding.inflate(inflater, container, false)
+        binding= FragmentGenerarCertificadoBinding.inflate(inflater, container, false)
         txtfecha=binding.editTextDate.findViewById(R.id.editTextDate)
         dpfecha=binding.dpfecha.findViewById(R.id.dpfecha)
         txtfecha.setOnClickListener {
@@ -46,16 +52,31 @@ class GenerarCertificado : Fragment() {
                 day
             ).show()
         }
+        botongenerar= binding.button.findViewById(R.id.btonaggcertificado)
+        botongenerar.setOnClickListener{
+
+        }
         return binding.root
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(GenerarCertificadoViewModel::class.java)
+        viewModel.getLocales()
+        viewModel.locales.observe(viewLifecycleOwner, Observer { it ->
+            // cargamos locales en array
+            viewModel.locales.value?.forEachIndexed {index, element ->
+                listaLocales.add(element.local_donacion)
+            }
+            var adaptadorLocales: ArrayAdapter<String> =
+                ArrayAdapter(context4, android.R.layout.simple_spinner_item, listaLocales)
+            binding.spgenerarcertis?.adapter = adaptadorLocales
+        })
     }
 
+
     override fun onAttach(context: Context) {
-        super.onAttach(context)
+        val onAttach = super.onAttach(context)
         this.context4= context
     }
 }
