@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_gravity="center"
     android:background="@color/rojo"
-    android:layout_height="match_parent">
+    android:layout_height="500dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="345dp"
         android:layout_height="333dp"
-        android:background="@drawable/border_recycler_view">
+        android:background="@drawable/border_recycler_view"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="33dp"
+        tools:layout_editor_absoluteY="7dp">
 
         <TextView
             android:id="@+id/textfechadon"
@@ -148,13 +151,14 @@
             android:id="@+id/textView"
             android:layout_width="275dp"
             android:layout_height="49dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="4dp"
             android:gravity="top"
             android:text="Cetificado de Donación"
             android:textColor="@color/rojo"
             android:textSize="23dp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.771"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -203,4 +207,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

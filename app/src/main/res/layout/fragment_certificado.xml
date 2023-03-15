@@ -16,21 +16,21 @@
 
         <LinearLayout
             android:id="@+id/linearLayout"
-            android:layout_width="375dp"
-            android:layout_height="371dp"
-            android:gravity="center"
+            android:layout_width="374dp"
+            android:layout_height="546dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.132">
+            app:layout_constraintVertical_bias="0.274">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerviewCertificados"
-                android:layout_width="360dp"
-                android:layout_height="375dp"
+                android:layout_width="361dp"
+                android:layout_height="478dp"
                 android:background="@drawable/border_recycler_view"
                 android:scrollbars="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
@@ -39,7 +39,7 @@
         <TextView
             android:id="@+id/textView"
             android:layout_width="83dp"
-            android:layout_height="28dp"
+            android:layout_height="36dp"
             android:gravity="center"
             android:text="Fecha"
             android:textColor="@color/white"
@@ -51,17 +51,17 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.0" />
 
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="62dp"
-            android:layout_height="28dp"
-            android:src="@drawable/arrow2"
-            app:layout_constraintBottom_toBottomOf="parent"
+        <ImageButton
+            android:id="@+id/flechita"
+            android:layout_width="53dp"
+            android:layout_height="36dp"
+            android:background="@color/rojo"
+            android:src="@drawable/arrow"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@+id/textView"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0" />
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 

@@ -2,6 +2,7 @@ package com.example.donacionsangre.UI.Main.Certificado
 
 import android.os.Bundle
 import android.view.*
+import android.widget.ImageButton
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
@@ -14,6 +15,8 @@ import com.example.donacionsangre.databinding.FragmentCertificadoBinding
 
 class FragmentCertificado : Fragment() {
     private lateinit var viewModel: FragmentCertificadoViewModel
+    private lateinit var flechita: ImageButton
+    var cont=2
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -28,6 +31,15 @@ class FragmentCertificado : Fragment() {
         recyclerView.adapter = AdapterDatoscerti(this, myDataset2)
         recyclerView.setHasFixedSize(true)
         setHasOptionsMenu(true)
+        flechita=binding.flechita.findViewById(R.id.flechita)
+        flechita.setOnClickListener{
+            if(cont%2==0){
+                flechita.setImageResource(R.drawable.arrow2)
+            } else{
+                flechita.setImageResource(R.drawable.arrow)
+            }
+            cont++
+        }
         return binding.root
     }
 

@@ -42,14 +42,6 @@ class AdapterDatoscerti(
         holder.textView4.text =  (item.sexo)
         holder.textView5.text =  (item.nroci.toString())
         holder.textView6.text =  (item.fechadon)
-        /*holder.buttonIr.setOnClickListener { view ->
-            val Titulo = holder.textView3.text
-            val IntentUbi = Uri.parse("geo:0,0?q=$Titulo")
-
-            val mapIntent = Intent(Intent.ACTION_VIEW, IntentUbi)
-            mapIntent.setPackage("com.google.android.apps.maps")
-            context.startActivity(mapIntent)
-        }*/
     }
 }
 
