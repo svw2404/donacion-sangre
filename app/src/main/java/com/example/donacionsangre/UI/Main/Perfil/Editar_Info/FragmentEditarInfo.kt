@@ -185,7 +185,9 @@ class FragmentEditarInfo : Fragment() {
                     Toast.LENGTH_SHORT
                 ).show()
 
-                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
+
+
+                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.entries.find { it.value == sex?.getSelectedItem() }?.key.toString(),
                     date.text.toString(), email.text.toString())
                 viewModel.putInfos(info)
 //                apiService.putInfos(info) {
