@@ -12,12 +12,16 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
 import kotlinx.coroutines.newSingleThreadContext
 import java.util.*
 
 class FragmentEditarInfo : Fragment() {
+
+
+
     private lateinit var binding: FragmentEditarInfoBinding
     private var sex: Spinner? = null
     lateinit var name: EditText
@@ -30,13 +34,13 @@ class FragmentEditarInfo : Fragment() {
     lateinit var check5: TextView
     lateinit var date: TextView
     lateinit var button: Button
-    lateinit var context2: Context
+    private lateinit var context2: Context
     var sexo: String? = ""
     val regex_celular = Regex("09([6-9])([0-9]{7})")
-    val regex_email = Regex("(.*)@([a-z]*)[.]([a-z]{1,4}|([a-z]{1,4}).([a-z]{1,4}))")
+    val regex_email = Regex("(.*)@([A-z]*)[.]([A-z]{1,4}|([A-z]{1,4}).([A-z]{1,4}))")
     val regex_ruc = Regex("(([1-9])[0-9]*)-([0-9])")
-    val regex_nombre = Regex("([a-z]{1,25})|([a-z]{1,25})([ ](a-z]{1,25}){1,6})")
-    val regex_apellido = Regex("([a-z]{1,25})|([a-z]{1,25})([ ](a-z]{1,25}){1,6})")
+    val regex_nombre = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
+    val regex_apellido = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
     var days = 0
     private lateinit var viewModel: FragmentEditarInfoViewModel
 
@@ -83,8 +87,9 @@ class FragmentEditarInfo : Fragment() {
 
         }
 
+        val hashSexo: HashMap<String, String> = hashMapOf("" to "", "F" to "Femenino", "M" to "Masculino")
 
-        val listaSexo = arrayOf( "", "Masculino", "Femenino")
+        val listaSexo = arrayListOf(hashSexo.get(""), hashSexo.get("F"), hashSexo.get("M"))
 
         var adaptador: ArrayAdapter<String> =
             ArrayAdapter(context2, android.R.layout.simple_spinner_item, listaSexo)
@@ -174,24 +179,28 @@ class FragmentEditarInfo : Fragment() {
                 check5.text = "✓"
                 check5.setTextColor(Color.GREEN)
 
-                if (sex?.getSelectedItem() == listaSexo[2]){
-                    sexo = "F"
-                }
-                else if (sex?.getSelectedItem() == listaSexo[1]){
-                    sexo = "M"
-                }
                 Toast.makeText(
                     context2,
                     "Gracias por la info. Acabas de ser DOXEADOOO",
                     Toast.LENGTH_SHORT
                 ).show()
 
+                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
+                    date.text.toString(), email.text.toString())
+                viewModel.putInfos(info)
+//                apiService.putInfos(info) {
+//                    if (it.nombre != null) {
+//                        it.nombre = name.toString()
+//                        it.apellido = surname.toString()
+//                        it.correo = email.toString()
+//                        it.created_at = ""
+//                        it.sexo = sexo.toString()
+//                        it.fecha_nacimiento= date.toString()
+//
+//                    }
             }
         }
-
-
         return binding.root
-
     }
 
     override fun onAttach(context: Context) {
@@ -202,7 +211,7 @@ class FragmentEditarInfo : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentEditarInfoViewModel::class.java)
-        viewModel.putInfo()
+//        viewModel.putInfos()
     }
 }
 
