@@ -24,9 +24,9 @@
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="360dp"
             android:layout_height="55dp"
-            android:inputType="textPassword"
+            android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
-            android:background="@drawable/border_text_input"/>
+            android:inputType="textPassword" />
     </com.google.android.material.textfield.TextInputLayout>
 
 
