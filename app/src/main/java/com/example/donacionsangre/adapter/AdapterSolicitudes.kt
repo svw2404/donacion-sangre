@@ -28,6 +28,7 @@ class AdapterSolicitudes(
     }
     override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
         val item = dataset?.get(position)
+
     }
 }
 

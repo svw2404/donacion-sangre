@@ -1,10 +1,14 @@
 package com.example.donacionsangre.network
+import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
+import com.example.donacionsangre.UI.Main.Perfil.model.Info
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import retrofit2.http.GET
+import retrofit2.http.POST
 
 private const val BASE_URL = "http://192.168.16.90:8000/api/"
 private val retrofit = Retrofit.Builder()
@@ -15,6 +19,8 @@ private val retrofit = Retrofit.Builder()
 interface ApiService {
     @GET("solicitudes")
     fun getSolicitudes(): Call<SolicitudesResponse>
+    @GET("locales")
+    fun getLocales(): Call<LocalesResponse>
 }
 
 object Api {

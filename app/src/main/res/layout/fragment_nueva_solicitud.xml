@@ -27,13 +27,13 @@
 
         <EditText
             android:id="@+id/editNombre"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             android:hint="Escriba su nombre y apellido aqui"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.47"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.051" />
@@ -55,16 +55,17 @@
 
         <EditText
             android:id="@+id/editCedula"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             android:hint="Escriba su cedula aqui"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.882"
+            app:layout_constraintHorizontal_bias="0.49"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.149" />
+            app:layout_constraintVertical_bias="0.148"
+            android:inputType="number"/>
 
         <TextView
             android:id="@+id/tipodeSangre"
@@ -83,13 +84,13 @@
 
         <Spinner
             android:id="@+id/editEstablecimiento"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             android:hint="El CANTARO"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.49"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.358" />
@@ -111,28 +112,28 @@
 
         <Spinner
             android:id="@+id/editSangre"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.49"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.256" />
 
         <EditText
             android:id="@+id/editVolumen"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             android:hint="Escriba el volumen aqui"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.49"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.468" />
+            app:layout_constraintVertical_bias="0.462" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -148,13 +149,13 @@
 
         <EditText
             android:id="@+id/editFechaLimite"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             android:hint="Escriba la fecha limite aqui"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.472"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.576" />
@@ -173,17 +174,17 @@
 
         <EditText
             android:id="@+id/editTelefono"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="48dp"
             android:background="@drawable/border_text_input"
             android:hint="Escriba su telefono aqui"
+            android:inputType="phone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.49"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.672"
-            android:inputType="phone"/>
+            app:layout_constraintVertical_bias="0.677" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -211,15 +212,15 @@
 
         <EditText
             android:id="@+id/editDescripcion"
-            android:layout_width="376dp"
+            android:layout_width="338dp"
             android:layout_height="100dp"
             android:background="@drawable/border_text_input"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.941"
+            app:layout_constraintHorizontal_bias="0.472"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.829" />
+            app:layout_constraintVertical_bias="0.828" />
 
         <Button
             android:layout_width="wrap_content"
