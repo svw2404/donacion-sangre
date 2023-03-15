@@ -18,4 +18,8 @@
         <item name="android:windowBackground">@drawable/launch_screen</item>
     </style>
 
+    <style name="DatePickerTheme" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">@color/rojo</item>
+        <item name="colorOnPrimary">@color/black</item>
+    </style>
 </resources>
