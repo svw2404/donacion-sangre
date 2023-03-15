@@ -1,3 +1,6 @@
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
+import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfilViewModel
+
 spackage com.example.donacionsangre.UI.Main.Perfil
 
 import android.os.Bundle
@@ -52,7 +55,7 @@ class FragmentPerfil : Fragment() {
             activity?.supportFragmentManager?.beginTransaction()
                 ?.replace(R.id.container, FragmentEditarInfo())?.commit()
 
-        }*/
+        }
         /*
         descomentar este cuando agregues tu parte Sebas
         binding.btnEditar4.setOnClickListener{
