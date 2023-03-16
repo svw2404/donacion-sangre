@@ -26,7 +26,7 @@ class FragmentCambiarContraViewModel(application: Application):AndroidViewModel(
                 println(response.body()?.mensaje)
                 if(response.body()?.mensaje != null) {
                     println("Mensaje: ${response.body()?.mensaje}")
-                    Toast.makeText(context, "Contraseña guardada correctamente", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "Guardado correctamente", Toast.LENGTH_LONG).show()
 
                 }else{
                     println("Contrasenha invalida")
