@@ -62,7 +62,7 @@ class FragmentLogin : Fragment() {
             viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
         }
 
-        println("TOKEN:" + prefRepository?.getToken().toString())
+//        println("TOKEN:" + prefRepository?.getToken().toString())
 
         return binding.root
     }
@@ -80,7 +80,7 @@ class FragmentLogin : Fragment() {
         viewModel.logins.observe(viewLifecycleOwner, Observer {
 
             val token = viewModel.logins.value?.token
-            prefRepository?.getToken()
+//            prefRepository?.getToken()
             if(token != null) {
                 prefRepository?.setToken(viewModel.logins.value?.token .toString())
                 activity?.supportFragmentManager?.beginTransaction()
