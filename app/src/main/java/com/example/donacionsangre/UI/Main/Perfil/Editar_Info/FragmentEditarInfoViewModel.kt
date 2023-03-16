@@ -1,17 +1,11 @@
 package com.example.donacionsangre.UI.Main.Perfil.Editar_Info
 
-import android.widget.Button
-import android.widget.EditText
-import android.widget.Spinner
-import android.widget.TextView
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
-import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
 
 import com.example.donacionsangre.network.Api
-import org.w3c.dom.Text
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -20,27 +14,24 @@ import retrofit2.Response
         
 class FragmentEditarInfoViewModel: ViewModel() {
     
-    val datos = MutableLiveData<Editar>()
+    val datos_info = MutableLiveData<Editar>()
 
-    fun putInfo() {
-        val response = Api.retrofitService.putInfo()
+    fun putInfos(user: Editar) {
+        val response = Api.retrofitService.putInfo("Bearer 214|FRRv0VSo0DuJytqzUjfmYsGpa4VtwMtsQZVYpfwK", user)
         response.enqueue(object: Callback<EditarResponse> {
 
             override fun onResponse(
                 call: Call<EditarResponse>,
                 response: Response<EditarResponse>
             ) {
-                if(response.body()?.user != null) datos.value = response.body()?.user
+                println(response.body()?.user)
+                if(response.body()?.user != null) {
+                    datos_info.value = response.body()?.user
+                }
             }
-
             override fun onFailure(call: Call<EditarResponse>, t: Throwable) {
                 println(t)
             }
-
         })
     }
-
-
-
-
 }
