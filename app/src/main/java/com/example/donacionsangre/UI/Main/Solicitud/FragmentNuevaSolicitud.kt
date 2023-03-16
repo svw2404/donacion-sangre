@@ -39,6 +39,8 @@ class FragmentNuevaSolicitud : Fragment() {
     ): View? {
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
         val listaSangre = arrayOf("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
+        var nuevaSolicitud = FragmentSolicitud()
+
 
         //val listaEstablecimientos = arrayListOf<Spinner>(AdapterLocales.)
 
@@ -64,18 +66,15 @@ class FragmentNuevaSolicitud : Fragment() {
             binding.editEstablecimiento?.adapter = adaptadorLocales
 
         })
-        binding.ingresar.setOnClickListener { view ->
-            activity?.supportFragmentManager?.beginTransaction()
-                ?.replace(R.id.container, FragmentSolicitud())?.commit()
             binding.ingresar.setOnClickListener{
-                //abrir Solicitud
+
                 activity?.supportFragmentManager?.beginTransaction()
-                    ?.replace(R.id.container, FragmentSolicitud)
+                    ?.replace(R.id.container,FragmentSolicitud())
                     ?.addToBackStack(null)
                     ?.commit();
             }
 
-        }
+
     }
 
 
