@@ -2,7 +2,6 @@ package com.example.donacionsangre.network
 import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.Model.Certificados
 import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.Model.CertificadosResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
-import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status
 import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
