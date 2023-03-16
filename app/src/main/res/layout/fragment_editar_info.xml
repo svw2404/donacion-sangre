@@ -18,12 +18,13 @@
 
         <TextView
             android:id="@+id/textView1"
-            android:textStyle="bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Nombres"
-            android:textSize="20sp"
+            android:textSize="17dp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
             app:layout_constraintEnd_toStartOf="@+id/check1"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/name_container"
@@ -33,9 +34,10 @@
             android:id="@+id/textView3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textStyle="bold"
             android:text="Sexo"
-            android:textSize="20sp"
+            android:textSize="17dp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
             app:layout_constraintBottom_toTopOf="@+id/spinner_container"
             app:layout_constraintStart_toStartOf="@+id/spinner_container" />
 
@@ -44,8 +46,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Fecha de nacimiento"
+            android:textSize="17dp"
             android:textStyle="bold"
-            android:textSize="20sp"
+            android:textColor="@color/black"
             app:layout_constraintBottom_toTopOf="@+id/date_container"
             app:layout_constraintStart_toStartOf="@+id/date_container" />
 
@@ -54,10 +57,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Email"
-            android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/email_container"
             app:layout_constraintStart_toStartOf="@+id/email_container"
-            android:textSize="20sp"/>
+            android:textSize="17dp"
+            android:textStyle="bold"
+            android:textColor="@color/black"/>
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="360dp"
@@ -250,11 +254,12 @@
 
         <TextView
             android:id="@+id/textView2"
-            android:textStyle="bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Apellidos"
-            android:textSize="20sp"
+            android:textSize="17dp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
             app:layout_constraintBottom_toTopOf="@+id/surname_container"
             app:layout_constraintStart_toStartOf="@+id/surname_container"/>
         <TextView
