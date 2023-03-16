@@ -5,10 +5,7 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.view.*
-import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.DatePicker
-import android.widget.EditText
+import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
@@ -27,6 +24,7 @@ class GenerarCertificado : Fragment() {
     private lateinit var txtfecha: EditText
     private lateinit var dpfecha: DatePicker
     private lateinit var context4:Context
+    private lateinit var camposlocales: Spinner
     private lateinit var botongenerar: Button
     val listaLocales= arrayListOf("")
     @RequiresApi(Build.VERSION_CODES.O)
@@ -37,11 +35,13 @@ class GenerarCertificado : Fragment() {
         binding= FragmentGenerarCertificadoBinding.inflate(inflater, container, false)
         txtfecha=binding.editTextDate.findViewById(R.id.editTextDate)
         dpfecha=binding.dpfecha.findViewById(R.id.dpfecha)
+        camposlocales=binding.spgenerarcertis.findViewById(R.id.spgenerarcertis)
         txtfecha.setOnClickListener {
             val myCalendar = Calendar1.getInstance()
             val year = myCalendar.get(Calendar1.YEAR)
             val month = myCalendar.get(Calendar1.MONTH)
             val day = myCalendar.get(Calendar1.DAY_OF_MONTH)
+            txtfecha.setText("$day/${month + 1}/$year")
             DatePickerDialog(
                 context4,R.style.DatePickerTheme,
                 DatePickerDialog.OnDateSetListener { view, year, month, day ->
@@ -52,9 +52,17 @@ class GenerarCertificado : Fragment() {
                 day
             ).show()
         }
-        botongenerar= binding.button.findViewById(R.id.btonaggcertificado)
+        botongenerar= binding.button.findViewById(R.id.button)
         botongenerar.setOnClickListener{
-
+            if(txtfecha.text.isEmpty()){
+                binding.editTextDate.error="Obligatorio"
+            } else if(camposlocales.getSelectedItem().toString().isEmpty()){
+                Toast.makeText(context4, "Campos sin completar", Toast.LENGTH_SHORT).show()
+            }
+            else {
+                binding.editTextDate.error=null
+                Toast.makeText(context4, "Hola perrete", Toast.LENGTH_SHORT).show()
+            }
         }
         return binding.root
     }
@@ -73,8 +81,16 @@ class GenerarCertificado : Fragment() {
             binding.spgenerarcertis?.adapter = adaptadorLocales
         })
     }
-
-
+    private fun validaciondate(): Boolean {
+        val date =binding.editTextDate.text.toString()
+        return if(date.isEmpty()){
+            binding.editTextDate.error="Obligatorio"
+            false
+        } else{
+            binding.editTextDate.error = null
+            true
+        }
+    }
     override fun onAttach(context: Context) {
         val onAttach = super.onAttach(context)
         this.context4= context
