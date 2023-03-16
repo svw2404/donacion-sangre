@@ -58,6 +58,7 @@
             android:id="@+id/textView3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textStyle="bold"
             android:text="Sexo"
             android:textSize="20sp"
             app:layout_constraintBottom_toTopOf="@+id/spinner_container"
@@ -68,6 +69,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Fecha de nacimiento"
+            android:textStyle="bold"
             android:textSize="20sp"
             app:layout_constraintBottom_toTopOf="@+id/date_container"
             app:layout_constraintStart_toStartOf="@+id/date_container" />
@@ -77,44 +79,44 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Email"
+            android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/email_container"
             app:layout_constraintStart_toStartOf="@+id/email_container"
             android:textSize="20sp"/>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
+            android:layout_width="360dp"
             android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
             android:ems="10"
             android:id="@+id/spinner_container"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textNombre"
+            app:layout_constraintTop_toBottomOf="@+id/textView2"
 
             android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
             android:layout_marginBottom="10dp"
-            android:layout_marginTop="90dp"
-
-            >
+            android:layout_marginTop="90dp">
 
         <Spinner
             android:textSize="20sp"
             android:id="@+id/spinner"
-            android:layout_width="match_parent"
+            android:layout_width="360dp"
             android:layout_height="55dp"
-            android:layout_marginLeft="6dp"
+            android:layout_marginLeft="7dp"
             android:layout_marginRight="6dp"
             />
 
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
+            android:layout_width="360dp"
             android:layout_height="wrap_content"
             android:ems="10"
             android:id="@+id/date_container"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView3"
-
+            android:paddingLeft="9dp"
             android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
             android:layout_marginBottom="10dp"
@@ -123,13 +125,12 @@
             >
         <TextView
             android:id="@+id/date"
-            android:layout_width="match_parent"
+            android:layout_width="360dp"
             android:layout_height="55dp"
             android:gravity="center_vertical"
-            android:hint="dd/mm/yyyy"
-            android:textSize="20sp"
-            android:layout_marginLeft="6dp"
-            android:layout_marginRight="6dp"
+            android:hint="Seleccione su fecha de nacimiento"
+            android:textSize="17sp"
+            android:layout_marginLeft="5dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView3" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -224,7 +225,7 @@
 
 
         <Button
-            android:id="@+id/buttonEditar"
+            android:id="@+id/button"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="36dp"
@@ -267,7 +268,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
-            android:id="@+id/textNombre"
+            android:id="@+id/textView2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Apellidos"
@@ -284,11 +285,35 @@
             android:textColor="@android:color/holo_green_light"
             android:textSize="20sp"
             android:visibility="invisible"
-            app:layout_constraintBottom_toBottomOf="@+id/textNombre"
-            app:layout_constraintStart_toEndOf="@+id/textNombre"
+            app:layout_constraintBottom_toBottomOf="@+id/textView2"
+            app:layout_constraintStart_toEndOf="@+id/textView2"
             />
 
+        <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+            android:ems="10"
+            android:id="@+id/name_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView1"
+            android:background="@drawable/border_text_input"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="10dp"
 
+            >
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/name"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:backgroundTint="@color/white"
+            android:textSize="20sp"
+
+             />
+
+        </com.google.android.material.textfield.TextInputLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

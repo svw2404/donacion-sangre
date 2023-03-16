@@ -1,19 +1,20 @@
 package com.example.donacionsangre.UI.Main.Perfil.Contrasena
 
+import android.app.Application
+import android.widget.Toast
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
 import com.example.donacionsangre.network.Api
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-lateinit var x: String
-class FragmentCambiarContraViewModel: ViewModel() {
+
+class FragmentCambiarContraViewModel :AndroidViewModel(application){
 
     val datos_pass = MutableLiveData<Password>()
 
     fun cambiarP(password: Password) {
-
+        val context = getApplication<Application>().applicationContext
         val response = Api.retrofitService.postCambiarPass("Bearer 211|WpT2M0XflXC2F4GDJQUwLBvzkAxR6bGlbWHovGhU", password)
 
         response.enqueue(object: Callback<Status> {
@@ -22,16 +23,14 @@ class FragmentCambiarContraViewModel: ViewModel() {
                 call: Call<Status>,
                 response: Response<Status>
             ) {
-
-
                 println(response.body()?.mensaje)
                 if(response.body()?.mensaje != null) {
-                    //println("old password: ${response.body()?.password?.oldPass}, new passoword: ${response.body()?.password?.newPassword}")
-                        //datos_pass.value = response.body()?.password
                     println("Mensaje: ${response.body()?.mensaje}")
+                    Toast.makeText(context, "Contraseña guardada correctamente", Toast.LENGTH_LONG).show()
 
                 }else{
-                    println("new password is null")
+                    println("Contrasenha invalida")
+                    Toast.makeText(context, "Contraseña incorrecta", Toast.LENGTH_LONG).show()
                 }
             }
             override fun onFailure(call: Call<Status>, t: Throwable) {
