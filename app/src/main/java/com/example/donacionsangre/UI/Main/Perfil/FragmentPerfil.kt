@@ -1,10 +1,9 @@
+package com.example.donacionsangre.UI.Main.Perfil
+
+
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfilViewModel
-
-spackage com.example.donacionsangre.UI.Main.Perfil
-
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,7 +14,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificadoViewModel
-import com.example.donacionsangre.UI.Main.Login.FragmentLogin
+import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
 

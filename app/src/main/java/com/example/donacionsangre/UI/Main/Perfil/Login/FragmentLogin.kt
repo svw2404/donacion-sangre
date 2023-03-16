@@ -1,4 +1,4 @@
-package com.example.donacionsangre.UI.Main.Login
+package com.example.donacionsangre.UI.Main.Perfil.Login
 
 import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
@@ -10,8 +10,8 @@ import android.widget.Toast
 import androidx.core.content.ContentProviderCompat
 import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
-import com.example.donacionsangre.UI.Main.Login.model.Login
-import com.example.donacionsangre.UI.Main.Login.olvidaste_contra.FragmentRecuperarContra
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
+import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.FragmentRecuperarContra
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
 import com.example.donacionsangre.config.PrefRepository

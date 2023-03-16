@@ -1,7 +1,7 @@
 package com.example.donacionsangre.network
-import com.example.donacionsangre.UI.Main.Login.model.Login
-import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
-import com.example.donacionsangre.UI.Main.Login.olvidaste_contra.EmailResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.LoginResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.EmailResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status

@@ -9,7 +9,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class FragmentCambiarContraViewModel :AndroidViewModel(application){
+class FragmentCambiarContraViewModel(application: Application):AndroidViewModel(application){
 
     val datos_pass = MutableLiveData<Password>()
 

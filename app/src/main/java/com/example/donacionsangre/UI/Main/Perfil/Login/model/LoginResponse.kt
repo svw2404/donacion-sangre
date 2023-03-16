@@ -1,4 +1,4 @@
-package com.example.donacionsangre.UI.Main.Login.model
+package com.example.donacionsangre.UI.Main.Perfil.Login.model
 
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable

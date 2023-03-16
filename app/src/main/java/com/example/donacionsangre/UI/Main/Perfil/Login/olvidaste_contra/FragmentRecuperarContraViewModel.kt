@@ -1,4 +1,4 @@
-package com.example.donacionsangre.UI.Main.Login.olvidaste_contra
+package com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".UI.Main.Login.olvidaste_contra.FragmentRecuperarContra"
+    tools:context=".UI.Main.Perfil.Login.olvidaste_contra.FragmentRecuperarContra"
     android:background="#E9EDED">
 
 

@@ -1,9 +1,9 @@
-package com.example.donacionsangre.UI.Main.Login
+package com.example.donacionsangre.UI.Main.Perfil.Login
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.donacionsangre.UI.Main.Login.model.Login
-import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.LoginResponse
 import com.example.donacionsangre.network.Api
 import retrofit2.Call
 import retrofit2.Callback

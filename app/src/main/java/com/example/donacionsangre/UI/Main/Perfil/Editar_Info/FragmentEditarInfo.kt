@@ -14,7 +14,7 @@ import androidx.lifecycle.ViewModelStoreOwner
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
-import com.example.donacionsangre.databinding.FragmentPerfilBinding
+
 import kotlinx.coroutines.newSingleThreadContext
 import java.util.*
 
@@ -66,7 +66,7 @@ class FragmentEditarInfo : Fragment() {
         check3 = binding.check3
         check4 = binding.check4
         check5 = binding.check5
-        button = binding.buttonEditar
+        button = binding.button
 
 
         date.setOnClickListener {
