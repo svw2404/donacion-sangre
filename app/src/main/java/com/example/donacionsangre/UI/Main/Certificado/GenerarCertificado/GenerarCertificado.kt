@@ -52,7 +52,7 @@ class GenerarCertificado : Fragment() {
                 day
             ).show()
         }
-        botongenerar= binding.button.findViewById(R.id.button)
+        botongenerar= binding.buttonEditar
         botongenerar.setOnClickListener{
             if(txtfecha.text.isEmpty()){
                 binding.editTextDate.error="Obligatorio"
@@ -61,7 +61,7 @@ class GenerarCertificado : Fragment() {
             }
             else {
                 binding.editTextDate.error=null
-                Toast.makeText(context4, "Hola perrete", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context4, "No puede crear otro certificado", Toast.LENGTH_SHORT).show()
             }
         }
         return binding.root
