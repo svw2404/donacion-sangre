@@ -12,6 +12,7 @@ import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
@@ -54,13 +55,27 @@ class FragmentNuevaSolicitud : Fragment() {
         var nuevaSolicitud = FragmentSolicitud()
         date = binding.editFechaLimite
 
-//        binding.editDescripcion
+
 //
-//        binding.ingresar.setOnClickListener {
-//            if(binding.editNombre)
-//        }
-//
-//            toString().isEmpty()
+        binding.ingresar.setOnClickListener {
+            if (binding.editNombre.toString().isEmpty() || binding.editCedula.toString()
+                    .isEmpty() || binding.editSangre.toString()
+                    .isEmpty() || binding.editEstablecimiento.toString()
+                    .isEmpty() || binding.editVolumen.toString()
+                    .isEmpty() || binding.editFechaLimite.toString()
+                    .isEmpty() || binding.editTelefono.toString().isEmpty()
+            )else{
+                activity?.supportFragmentManager?.beginTransaction()
+                    ?.replace(R.id.container,FragmentSolicitud())
+                    ?.addToBackStack(null)
+                    ?.commit();
+
+            }
+                println("asdfadf")
+                Toast.makeText(context, "Campos sin rellenar", Toast.LENGTH_LONG).show()
+        }
+
+
 
 
 
@@ -88,13 +103,14 @@ class FragmentNuevaSolicitud : Fragment() {
             binding.editEstablecimiento?.adapter = adaptadorLocales
 
         })
-            binding.ingresar.setOnClickListener{
-
-                activity?.supportFragmentManager?.beginTransaction()
-                    ?.replace(R.id.container,FragmentSolicitud())
-                    ?.addToBackStack(null)
-                    ?.commit();
-            }
+//            binding.ingresar.setOnClickListener{
+//
+//                activity?.supportFragmentManager?.beginTransaction()
+//                    ?.replace(R.id.container,FragmentSolicitud())
+//                    ?.addToBackStack(null)
+//                    ?.commit();
+//
+//            }
         date.setOnClickListener {
             val myCalendar = Calendar.getInstance()
             val year = myCalendar.get(Calendar.YEAR)
@@ -115,6 +131,7 @@ class FragmentNuevaSolicitud : Fragment() {
 
 
     }
+
 
 
     override fun onAttach(context: Context) {
