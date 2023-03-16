@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.Spinner
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
@@ -25,6 +26,14 @@ class FragmentNuevaSolicitud : Fragment() {
     lateinit var context3: Context
     val listaLocales = arrayListOf("")
     val hashLocales: HashMap<Int, String> = hashMapOf()
+    var editNombre = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
+    var editCedula = Regex("(([1-9])[0-9]*)")
+     var editVolumen = Regex("(([1-9])[0-9]*)")
+//    lateinit var editFechaLimite: EditText
+    var editTelefono = Regex("09([6-9])([0-9]{7})")
+//    lateinit var editDescripcion: EditText
+
+
 
 
     companion object {
@@ -40,6 +49,15 @@ class FragmentNuevaSolicitud : Fragment() {
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
         val listaSangre = arrayOf("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
         var nuevaSolicitud = FragmentSolicitud()
+
+//        binding.editDescripcion
+//
+//        binding.ingresar.setOnClickListener {
+//            if(binding.editNombre)
+//        }
+//
+//            toString().isEmpty()
+
 
 
         //val listaEstablecimientos = arrayListOf<Spinner>(AdapterLocales.)
