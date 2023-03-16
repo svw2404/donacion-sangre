@@ -28,6 +28,32 @@
             app:layout_constraintBottom_toTopOf="@+id/name_container"
             app:layout_constraintStart_toStartOf="@+id/name_container"/>
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:id="@+id/name_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView1"
+            android:background="@drawable/border_text_input"
+            android:backgroundTint="@color/white"
+            android:layout_marginBottom="10dp"
+
+            >
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/name"
+                android:layout_marginLeft="6dp"
+                android:layout_marginRight="6dp"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:backgroundTint="@color/white"
+                android:textSize="20sp"
+
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
         <TextView
             android:id="@+id/textView3"
             android:layout_width="wrap_content"
@@ -61,7 +87,7 @@
             android:ems="10"
             android:id="@+id/spinner_container"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView2"
+            app:layout_constraintTop_toBottomOf="@+id/textNombre"
 
             android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
@@ -198,7 +224,7 @@
 
 
         <Button
-            android:id="@+id/button"
+            android:id="@+id/buttonEditar"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="36dp"
@@ -241,7 +267,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
-            android:id="@+id/textView2"
+            android:id="@+id/textNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Apellidos"
@@ -258,35 +284,11 @@
             android:textColor="@android:color/holo_green_light"
             android:textSize="20sp"
             android:visibility="invisible"
-            app:layout_constraintBottom_toBottomOf="@+id/textView2"
-            app:layout_constraintStart_toEndOf="@+id/textView2"
+            app:layout_constraintBottom_toBottomOf="@+id/textNombre"
+            app:layout_constraintStart_toEndOf="@+id/textNombre"
             />
 
-        <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-            android:ems="10"
-            android:id="@+id/name_container"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView1"
-            android:background="@drawable/border_text_input"
-            android:backgroundTint="@color/white"
-            android:layout_marginBottom="10dp"
 
-            >
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/name"
-            android:layout_marginLeft="6dp"
-            android:layout_marginRight="6dp"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:backgroundTint="@color/white"
-            android:textSize="20sp"
-
-             />
-
-        </com.google.android.material.textfield.TextInputLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

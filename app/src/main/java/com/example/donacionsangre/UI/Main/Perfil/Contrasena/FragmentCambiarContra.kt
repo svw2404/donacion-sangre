@@ -20,6 +20,7 @@ import retrofit2.Response
 class FragmentCambiarContra : Fragment() {
 
     private lateinit var viewModel: FragmentCambiarContraViewModel
+    private lateinit var binding: FragmentCambiarContraBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -29,7 +30,7 @@ class FragmentCambiarContra : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
 
-        val binding = FragmentCambiarContraBinding.inflate(inflater, container, false)
+        binding = FragmentCambiarContraBinding.inflate(inflater, container, false)
 
 
 
@@ -56,6 +57,11 @@ class FragmentCambiarContra : Fragment() {
 
         // Inflate the layout for this fragment
         return binding.root
+    }
+
+    fun getOldPassword(): String{
+
+        return binding.txtInputCambiarContra.text.toString()
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {

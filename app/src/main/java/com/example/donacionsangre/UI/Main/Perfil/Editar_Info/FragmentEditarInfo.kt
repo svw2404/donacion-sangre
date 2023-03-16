@@ -39,8 +39,8 @@ class FragmentEditarInfo : Fragment() {
     val regex_celular = Regex("09([6-9])([0-9]{7})")
     val regex_email = Regex("(.*)@([A-z]*)[.]([A-z]{1,4}|([A-z]{1,4}).([A-z]{1,4}))")
     val regex_ruc = Regex("(([1-9])[0-9]*)-([0-9])")
-    val regex_nombre = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
-    val regex_apellido = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
+    val regex_nombre = Regex("([A-z]{1,})|([A-z]{1,})([ ](A-z]{1,}){1,})")
+    val regex_apellido = Regex("([A-z]{1,})|([A-z]{1,})([ ](A-z]{1,}){1,})")
     var days = 0
     private lateinit var viewModel: FragmentEditarInfoViewModel
 
@@ -66,7 +66,7 @@ class FragmentEditarInfo : Fragment() {
         check3 = binding.check3
         check4 = binding.check4
         check5 = binding.check5
-        button = binding.button
+        button = binding.buttonEditar
 
 
         date.setOnClickListener {
