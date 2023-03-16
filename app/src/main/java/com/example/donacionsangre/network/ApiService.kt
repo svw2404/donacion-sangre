@@ -4,6 +4,10 @@ import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
+import com.example.donacionsangre.UI.Main.Perfil.model.Info
+
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit
@@ -24,6 +28,13 @@ interface ApiService {
     @GET("solicitudes")
     fun getSolicitudes(): Call<SolicitudesResponse>
 
+    @POST("editar-perfil/")
+    fun putInfo(@Header("Authorization") authorization: String, @Body user: Editar): Call<EditarResponse>
+
+
+    @GET("user/")
+    fun getInfoUsuario(@Header("Authorization") authorization: String): Call<Info>
+
     @GET("solicitudes-protegido")
     fun getFiltrar(@Header("Authorization") authorization: String): Call<SolicitudesResponse>
     @GET("locales")
@@ -33,6 +44,10 @@ interface ApiService {
     @POST("cambiar-password/")
     fun postCambiarPass(@Header("Authorization") authorization: String, @Body password: Password): Call<Status>
     //fun enviarDatosLogin(email: String, password: String): Call<LoginResponse> ?
+
+    @POST("reset-password/")
+    fun enviarPass(@Body emailResponse: EmailResponse): Call<EmailResponse>
+
 }
 
 object Api {
