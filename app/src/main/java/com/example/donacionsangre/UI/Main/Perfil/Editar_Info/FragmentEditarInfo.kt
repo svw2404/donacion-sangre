@@ -12,11 +12,13 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
 import kotlinx.coroutines.newSingleThreadContext
 import java.util.*
+import kotlin.collections.HashMap
 
 class FragmentEditarInfo : Fragment() {
 
@@ -35,7 +37,7 @@ class FragmentEditarInfo : Fragment() {
     lateinit var date: TextView
     lateinit var button: Button
     private lateinit var context2: Context
-    var sexo: String? = ""
+   var sexo: String? = ""
     val regex_celular = Regex("09([6-9])([0-9]{7})")
     val regex_email = Regex("(.*)@([A-z]*)[.]([A-z]{1,4}|([A-z]{1,4}).([A-z]{1,4}))")
     val regex_ruc = Regex("(([1-9])[0-9]*)-([0-9])")
@@ -43,24 +45,24 @@ class FragmentEditarInfo : Fragment() {
     val regex_apellido = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
     var days = 0
     private lateinit var viewModel: FragmentEditarInfoViewModel
+    private lateinit var fc: FragmentCertificado
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
+    val hashSexo = HashMap<String, String>()
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentEditarInfoBinding.inflate(inflater, container, false)
-
         name = binding.name
         surname = binding.surname
         sex = binding.spinner
-
         date = binding.date
         email = binding.email
-
         check1 = binding.check1
         check2 = binding.check2
         check3 = binding.check3
@@ -87,7 +89,10 @@ class FragmentEditarInfo : Fragment() {
 
         }
 
-        val hashSexo: HashMap<String, String> = hashMapOf("" to "", "F" to "Femenino", "M" to "Masculino")
+        hashSexo.put("", "")
+        hashSexo.put("F", "Femenino")
+        hashSexo.put("M", "Masculino")
+
 
         val listaSexo = arrayListOf(hashSexo.get(""), hashSexo.get("F"), hashSexo.get("M"))
 
@@ -187,7 +192,8 @@ class FragmentEditarInfo : Fragment() {
 
                 val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
                     date.text.toString(), email.text.toString())
-                viewModel.putInfos(info)
+                    //fc.setUser(info)
+                    viewModel.putInfos(info)
 //                apiService.putInfos(info) {
 //                    if (it.nombre != null) {
 //                        it.nombre = name.toString()
@@ -203,6 +209,10 @@ class FragmentEditarInfo : Fragment() {
         return binding.root
     }
 
+    fun getUser(): Editar{
+        return Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
+            date.text.toString(), email.text.toString())
+    }
     override fun onAttach(context: Context) {
         super.onAttach(context)
         this.context2 = context
