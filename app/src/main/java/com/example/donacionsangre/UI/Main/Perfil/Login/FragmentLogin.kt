@@ -7,20 +7,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContentProviderCompat
 import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
-import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
 import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.FragmentRecuperarContra
-import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
-import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
+import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.config.PrefRepository
-import com.example.donacionsangre.config.TOKEN
 import com.example.donacionsangre.databinding.FragmentLoginBinding
 import java.util.regex.Pattern
 
 class FragmentLogin : Fragment() {
-    //val prefRepository = PrefRepository(requireContext())
+    var prefRepository: PrefRepository? = null
     companion object {
         fun newInstance() = FragmentLogin()
     }
@@ -34,6 +30,7 @@ class FragmentLogin : Fragment() {
         var binding = FragmentLoginBinding.inflate(inflater, container, false)
         //activity.getActionBar().setTitle("Hello world App");  // provide compatibility to all the versions
 
+        prefRepository = context?.let { PrefRepository(it) }
 
         binding.registrarse.setOnClickListener{
             Toast.makeText(activity, "boton registrarse apretado", Toast.LENGTH_SHORT).show()
@@ -65,6 +62,8 @@ class FragmentLogin : Fragment() {
             viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
         }
 
+        println("TOKEN:" + prefRepository?.getToken().toString())
+
         return binding.root
     }
 
@@ -79,9 +78,20 @@ class FragmentLogin : Fragment() {
         viewModel = ViewModelProvider(this).get(FragmentLoginViewModel::class.java)
         //
         viewModel.logins.observe(viewLifecycleOwner, Observer {
-            var x = viewModel.logins.value?.token
-            //prefRepository.setToken(x.toString())
-            //println(TOKEN)
+
+            val token = viewModel.logins.value?.token
+            prefRepository?.getToken()
+            if(token != null) {
+                prefRepository?.setToken(viewModel.logins.value?.token .toString())
+                activity?.supportFragmentManager?.beginTransaction()
+                    ?.replace(R.id.container, FragmentPerfil())?.commit()
+            } else {
+                // todo: Toast correo o contraseñasincorrecta
+
+            }
+
+
+
         })
     }
 
