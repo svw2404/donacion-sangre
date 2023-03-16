@@ -14,14 +14,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.databinding.FragmentNuevaSolicitudBinding
+import java.util.HashMap
 
 class FragmentNuevaSolicitud : Fragment() {
     lateinit var binding: FragmentNuevaSolicitudBinding
     lateinit var context3: Context
     val listaLocales = arrayListOf("")
+    val hashLocales: HashMap<Int, String> = hashMapOf()
 
 
     companion object {
@@ -53,17 +56,34 @@ class FragmentNuevaSolicitud : Fragment() {
         viewModel.locales.observe(viewLifecycleOwner, Observer { it ->
             // cargamos locales en array
             viewModel.locales.value?.forEachIndexed {index, element ->
-                listaLocales.add(element.local_donacion)
+                hashLocales.put(index,element.local_donacion)
+                listaLocales.add(hashLocales.get(index).toString())
             }
             var adaptadorLocales: ArrayAdapter<String> =
                 ArrayAdapter(context3, android.R.layout.simple_spinner_item, listaLocales)
             binding.editEstablecimiento?.adapter = adaptadorLocales
+
         })
+        binding.ingresar.setOnClickListener { view ->
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, FragmentSolicitud())?.commit()
+            binding.ingresar.setOnClickListener{
+                //abrir Solicitud
+                activity?.supportFragmentManager?.beginTransaction()
+                    ?.replace(R.id.container, FragmentSolicitud)
+                    ?.addToBackStack(null)
+                    ?.commit();
+            }
+
+        }
     }
+
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
         this.context3 = context
+
     }
 }
+
 

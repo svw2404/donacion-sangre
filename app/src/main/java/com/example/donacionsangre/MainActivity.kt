@@ -44,7 +44,6 @@ class MainActivity : AppCompatActivity() {
             }
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_navigation)
         bottomNav.setOnNavigationItemSelectedListener(navListener)
-       // var adaptador: ArrayAdapter<String> = ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, contenidoListaEstablecimiento)
-       // var adaptador2: ArrayAdapter<String> = ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, contenidoListaSangre)
+
     }
 }

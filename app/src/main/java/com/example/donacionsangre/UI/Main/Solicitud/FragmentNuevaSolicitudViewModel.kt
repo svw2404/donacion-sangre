@@ -6,13 +6,14 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
+import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
+import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import com.example.donacionsangre.network.Api
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 class FragmentNuevaSolicitudViewModel : ViewModel() {
-
     val _locales = MutableLiveData<ArrayList<Locales>>()
     val locales: LiveData<ArrayList<Locales>>
         get() = _locales
