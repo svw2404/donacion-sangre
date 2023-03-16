@@ -108,7 +108,7 @@
             android:layout_width="360dp"
             android:layout_height="55dp"
             android:gravity="center_vertical"
-            android:hint="Seleccione su fecha de nacimiento"
+            android:hint="Seleccione su fecha de nacimiento..."
             android:textSize="17sp"
             android:layout_marginLeft="5dp"
             app:layout_constraintStart_toStartOf="parent"
