@@ -23,4 +23,11 @@
     <string name="affirmation19">Sanatorio Americano</string>
     <string name="affirmation20">Sanatorio San Martin</string>
     <string name="titulo">Donacion Sangre Paraguay</string>
+
+
+    <string-array name="sexoArr">
+        <item></item>
+        <item>Masculino</item>
+        <item>Femenino</item>
+    </string-array>
 </resources>

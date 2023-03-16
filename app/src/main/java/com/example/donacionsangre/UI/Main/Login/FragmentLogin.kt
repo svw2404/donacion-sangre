@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Login.model.Login
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
 import com.example.donacionsangre.databinding.FragmentLoginBinding
 import java.util.regex.Pattern
@@ -28,9 +29,13 @@ class FragmentLogin : Fragment() {
         var binding = FragmentLoginBinding.inflate(inflater, container, false)
         //activity.getActionBar().setTitle("Hello world App");  // provide compatibility to all the versions
 
-
+        var registro = FragmentRegistro()
         binding.registrarse.setOnClickListener{
             Toast.makeText(activity, "boton registrarse apretado", Toast.LENGTH_SHORT).show()
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, registro)
+                ?.addToBackStack(null)
+                ?.commit();
         }
 
         binding.olvidastePass.setOnClickListener{
@@ -43,7 +48,7 @@ class FragmentLogin : Fragment() {
 
             if(validateEmail(binding.email.editText?.text.toString())){
                 //var login: Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-                var msg = "El email ingresado es: ${binding.email.editText?.text} y la password es: ${binding.contraseA.editText?.text}"
+                msg = "El email ingresado es: ${binding.email.editText?.text} y la password es: ${binding.contraseA.editText?.text}"
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 println(msg)
             }else{
