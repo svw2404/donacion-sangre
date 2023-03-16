@@ -1,5 +1,6 @@
 package com.example.donacionsangre.UI.Main.Solicitud
 
+import android.app.DatePickerDialog
 import android.content.Context
 import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
@@ -10,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
+import android.widget.TextView
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
@@ -19,7 +21,7 @@ import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.databinding.FragmentNuevaSolicitudBinding
-import java.util.HashMap
+import java.util.*
 
 class FragmentNuevaSolicitud : Fragment() {
     lateinit var binding: FragmentNuevaSolicitudBinding
@@ -32,7 +34,8 @@ class FragmentNuevaSolicitud : Fragment() {
 //    lateinit var editFechaLimite: EditText
     var editTelefono = Regex("09([6-9])([0-9]{7})")
 //    lateinit var editDescripcion: EditText
-
+    lateinit var date: TextView
+    var days = 0
 
 
 
@@ -49,6 +52,7 @@ class FragmentNuevaSolicitud : Fragment() {
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
         val listaSangre = arrayOf("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
         var nuevaSolicitud = FragmentSolicitud()
+        date = binding.editFechaLimite
 
 //        binding.editDescripcion
 //
@@ -91,6 +95,23 @@ class FragmentNuevaSolicitud : Fragment() {
                     ?.addToBackStack(null)
                     ?.commit();
             }
+        date.setOnClickListener {
+            val myCalendar = Calendar.getInstance()
+            val year = myCalendar.get(Calendar.YEAR)
+            val month = myCalendar.get(Calendar.MONTH)
+            val day = myCalendar.get(Calendar.DAY_OF_MONTH)
+            DatePickerDialog(
+                context3,
+                DatePickerDialog.OnDateSetListener { view, year, month, day ->
+                    date.setText("$day/${month + 1}/$year")
+                    days=1
+                },
+                year,
+                month,
+                day
+            ).show()
+
+        }
 
 
     }
