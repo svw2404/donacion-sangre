@@ -53,13 +53,14 @@
                     app:layout_constraintHorizontal_bias="0.466"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/nombreLabel"
-                    app:layout_constraintVertical_bias="0.0">
+                    app:layout_constraintVertical_bias="0.0"
+                    android:background="@drawable/border_text_input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/nombres"
                         android:layout_width="match_parent"
+                        android:layout_margin="5dp"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
                         android:backgroundTint="@color/white" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -91,13 +92,14 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/apellidoLabel"
-                    app:layout_constraintVertical_bias="0.0">
+                    app:layout_constraintVertical_bias="0.0"
+                    android:background="@drawable/border_text_input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/apellidos"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
+                        android:layout_margin="5dp"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -128,13 +130,14 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/cedulaLabel"
+                    android:background="@drawable/border_text_input"
                     app:layout_constraintVertical_bias="0.0">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/cedula"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
+                        android:layout_margin="5dp"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -154,8 +157,8 @@
                     app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName4"
                     app:layout_constraintVertical_bias="0.008" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/editTextTextPersonName5"
+                <Spinner
+                    android:id="@+id/sexo"
                     android:layout_width="363dp"
                     android:layout_height="48dp"
                     android:ems="10"
@@ -165,15 +168,11 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/sexoLabel"
+                    android:background="@drawable/border_text_input"
                     app:layout_constraintVertical_bias="0.0">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/sexo"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
-                        android:backgroundTint="@color/white" />
-                </com.google.android.material.textfield.TextInputLayout>
+
+                </Spinner>
 
 
                 <TextView
@@ -189,7 +188,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.057"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName5"
+                    app:layout_constraintTop_toBottomOf="@+id/sexo"
                     app:layout_constraintVertical_bias="0.006" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -203,13 +202,13 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/fechaDeNacLabel"
-                    app:layout_constraintVertical_bias="0.0">
+                    app:layout_constraintVertical_bias="0.0"
+                    android:background="@drawable/border_text_input">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <TextView
                         android:id="@+id/fechaDeNacimiento"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -251,13 +250,14 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/emailLabel2"
-                    app:layout_constraintVertical_bias="0.0">
+                    app:layout_constraintVertical_bias="0.0"
+                    android:background="@drawable/border_text_input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/email2"
+                        android:layout_margin="5dp"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -305,13 +305,14 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/passwordLabel2"
                     app:layout_constraintVertical_bias="0.0"
-                    app:passwordToggleEnabled="true">
+                    app:passwordToggleEnabled="true"
+                    android:background="@drawable/border_text_input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/password2"
+                        android:layout_margin="5dp"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
                         android:backgroundTint="@color/white"
                         android:inputType="textPassword" />
 
@@ -328,13 +329,14 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/confirmPassword2Label"
                     app:layout_constraintVertical_bias="0.0"
-                    app:passwordToggleEnabled="true">
+                    app:passwordToggleEnabled="true"
+                    android:background="@drawable/border_text_input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/confirmPassword2"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@drawable/border_text_input"
+                        android:layout_margin="5dp"
                         android:backgroundTint="@color/white"
                         android:inputType="textPassword" />
                 </com.google.android.material.textfield.TextInputLayout>

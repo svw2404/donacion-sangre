@@ -9,6 +9,7 @@ import com.example.donacionsangre.UI.Main.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -35,7 +36,7 @@ class MainActivity : AppCompatActivity() {
                 } else if (itemId == R.id.Certificado) {
                     selectedFragment = FragmentCertificado()
                 } else if (itemId == R.id.Perfil) {
-                    selectedFragment = FragmentPerfil()
+                    selectedFragment = FragmentRegistro()
 //                    selectedFragment = FragmentPerfil()
                  //  supportActionBar?.title = "Timba";  // provide compatibility to all the versions
                     supportActionBar?.setCustomView(R.layout.action_bar);
