@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_gravity="center"
+    android:background="@color/rojo"
+    android:layout_height="500dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="345dp"
+        android:layout_height="333dp"
+        android:background="@drawable/border_recycler_view"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="33dp"
+        tools:layout_editor_absoluteY="7dp">
+
+        <TextView
+            android:id="@+id/textfechadon"
+            android:layout_width="143dp"
+            android:layout_height="31dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="end"
+            android:text="18/05/2023"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.933"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textnroci"
+            android:layout_width="168dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="end"
+            android:text="5887595"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.764"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textsexo"
+            android:layout_width="168dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="end"
+            android:text="Femenino"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.611"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textnombre"
+            android:layout_width="168dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="end"
+            android:text="Ruth"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.455"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textapellido"
+            android:layout_width="168dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="end"
+            android:text="Martinez"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.295"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textestablecimiento"
+            android:layout_width="168dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="end"
+            android:text="El Cantaro"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.156"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="166dp"
+            android:layout_height="35dp"
+            android:layout_marginStart="12dp"
+            android:text="Fecha de Donación:"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.946"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="177dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:text="Numero de Cedula:"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.784"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/direccion"
+            android:layout_width="79dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="16dp"
+            android:text="Sexo:"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.595"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="275dp"
+            android:layout_height="49dp"
+            android:layout_marginTop="4dp"
+            android:gravity="top"
+            android:text="Cetificado de Donación"
+            android:textColor="@color/rojo"
+            android:textSize="23dp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.771"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textNombre"
+            android:layout_width="147dp"
+            android:layout_height="39dp"
+            android:layout_marginStart="12dp"
+            android:text="Establecimiento:"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.159"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="99dp"
+            android:layout_height="35dp"
+
+            android:layout_marginStart="12dp"
+            android:text="Apellido:"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.288"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/horario"
+            android:layout_width="104dp"
+            android:layout_height="33dp"
+            android:layout_marginStart="16dp"
+            android:text="Nombre:"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.453"
+            tools:ignore="MissingConstraints" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
