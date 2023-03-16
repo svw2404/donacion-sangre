@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/btonaggcertificado"
-        android:icon="@android:drawable/stat_notify_sdcard"
+        android:icon="@drawable/add_48px"
         android:title="TODO"
-        app:showAsAction="always"/>
+        app:showAsAction="always" />
 </menu>
