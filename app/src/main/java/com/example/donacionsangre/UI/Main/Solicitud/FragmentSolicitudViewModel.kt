@@ -39,8 +39,8 @@ class FragmentSolicitudViewModel: ViewModel() {
 
         })
     }
-    fun getFiltrar() {
-        val response = Api.retrofitService.getFiltrar("Bearer 218|KHMwMB1d1LGNTqLIUHb4UtBLs0FgNuSLnKU3BqLA")
+    fun getFiltrar(token: String) {
+        val response = Api.retrofitService.getFiltrar("Bearer "+ token)
         response.enqueue(object: Callback<SolicitudesResponse>{
 
             override fun onResponse(

@@ -14,13 +14,16 @@ import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
+import com.example.donacionsangre.config.PrefRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 @Suppress("DEPRECATION")
 class MainActivity : AppCompatActivity() {
+    var prefRepository: PrefRepository? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        prefRepository = this.let { PrefRepository(it) }
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.container, FragmentMapa.newInstance())
@@ -34,6 +37,7 @@ class MainActivity : AppCompatActivity() {
 
                 var selectedFragment: Fragment? = null
                 val itemId = item.itemId
+                println("TOKENNNNNNNNNNNN:     " + prefRepository?.getToken())
                 if (itemId == R.id.Mapa) {
                     selectedFragment = FragmentMapa()
                     val actionBar = supportActionBar
@@ -43,10 +47,23 @@ class MainActivity : AppCompatActivity() {
                     val actionBar = supportActionBar
                     actionBar!!.title = "Solicitudes"
                 } else if (itemId == R.id.Certificado) {
-                    selectedFragment = FragmentCertificado()
+
+                    if (!(prefRepository?.getToken().toString().isEmpty())){
+                        selectedFragment = FragmentCertificado()
+                    }
+                    else{
+                        selectedFragment = FragmentLogin()
+                    }
+
                     supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
-                    selectedFragment = FragmentPerfil()
+                     if (!(prefRepository?.getToken().toString().isEmpty())){
+                         selectedFragment = FragmentPerfil()
+                     }
+                     else{
+                         selectedFragment = FragmentLogin()
+                     }
+
                     val actionBar = supportActionBar
                     actionBar!!.title = "Perfil"
                 }

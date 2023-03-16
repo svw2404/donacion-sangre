@@ -13,9 +13,9 @@ class FragmentCambiarContraViewModel(application: Application):AndroidViewModel(
 
     val datos_pass = MutableLiveData<Password>()
 
-    fun cambiarP(password: Password) {
+    fun cambiarP(password: Password, token: String) {
         val context = getApplication<Application>().applicationContext
-        val response = Api.retrofitService.postCambiarPass("Bearer 211|WpT2M0XflXC2F4GDJQUwLBvzkAxR6bGlbWHovGhU", password)
+        val response = Api.retrofitService.postCambiarPass("Bearer" + token, password)
 
         response.enqueue(object: Callback<Status> {
 

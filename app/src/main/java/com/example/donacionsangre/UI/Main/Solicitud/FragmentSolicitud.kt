@@ -13,18 +13,20 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
 import com.example.donacionsangre.adapter.AdapterSolicitudes
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentSolicitudBinding
 
 
 class FragmentSolicitud : Fragment() {
     private lateinit var viewModel: FragmentSolicitudViewModel
     private lateinit var binding : FragmentSolicitudBinding
-
+    var prefRepository: PrefRepository? = null
     private var contador = 1
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentSolicitudBinding.inflate(inflater,container,false)
 //        var botonBasureroGris = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_gris)
 //        var botonBasureroRosado = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_rosado)
@@ -33,8 +35,7 @@ class FragmentSolicitud : Fragment() {
                 contador++
                 binding.imgNoCheck.visibility = View.GONE
                 binding.imgCheck.visibility = View.VISIBLE
-                viewModel.getFiltrar()
-//
+                viewModel.getFiltrar(prefRepository?.getToken().toString())
 //                botonBasureroGris.visibility=View.GONE
 //                botonBasureroRosado.visibility=View.VISIBLE
             }
