@@ -1,7 +1,5 @@
 package com.example.donacionsangre.UI.Main.Login
 
-import android.content.Context
-import android.content.SharedPreferences
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.donacionsangre.UI.Main.Login.model.Login
@@ -12,7 +10,9 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class FragmentLoginViewModel : ViewModel() {
-    val logins = MutableLiveData<Login>()
+    val logins = MutableLiveData<LoginResponse>()
+
+
 
     fun enviarDatosLogin(email: String, password: String) {
         //var obj = Login("alan@gmail.com", "123")
@@ -23,15 +23,19 @@ class FragmentLoginViewModel : ViewModel() {
                 call: Call<LoginResponse>,
                 response: Response<LoginResponse>
             ) {
+
+                val login_objeto = LoginResponse(response.body()?.token.toString(),response.body()?.message.toString(),
+                    response.body()?.user)
+
                 if(response.body()?.token != null){
                     //logins.value = response.body()?.email
 //                    println("EmailEmail enviado: ${response.body()?.token}, Pass enviada: ${response.body()?.password}")
                     println("token: ${response.body()?.token}")
                     println("mensaje: ${response.body()?.message}")
                     println("User: ${response.body()?.user}")
-
+                    logins.value = login_objeto
                     // guardar token en SharedPreferences
-//                    val sharedpreferences: SharedPreferences= getApplication().getSharedPreferences("preference_key", Context.MODE_PRIVATE)
+//                    prefRepository.setToken(response.body()?.token)
 
 //wherever u want to get token
                     //String token = sharedpreferences.getString("token", "")

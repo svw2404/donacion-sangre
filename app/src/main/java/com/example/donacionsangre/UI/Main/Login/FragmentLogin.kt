@@ -7,14 +7,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContentProviderCompat
+import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Login.model.Login
+import com.example.donacionsangre.UI.Main.Login.olvidaste_contra.FragmentRecuperarContra
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
+import com.example.donacionsangre.config.PrefRepository
+import com.example.donacionsangre.config.TOKEN
 import com.example.donacionsangre.databinding.FragmentLoginBinding
 import java.util.regex.Pattern
 
 class FragmentLogin : Fragment() {
-
+    //val prefRepository = PrefRepository(requireContext())
     companion object {
         fun newInstance() = FragmentLogin()
     }
@@ -34,7 +40,10 @@ class FragmentLogin : Fragment() {
         }
 
         binding.olvidastePass.setOnClickListener{
-            Toast.makeText(activity, "boton olvidaste pass apretado", Toast.LENGTH_SHORT).show()
+
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, FragmentRecuperarContra())?.commit()
+
         }
         var msg: String
 
@@ -68,8 +77,12 @@ class FragmentLogin : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentLoginViewModel::class.java)
-        //viewModel.enviarDatosLogin()
-
+        //
+        viewModel.logins.observe(viewLifecycleOwner, Observer {
+            var x = viewModel.logins.value?.token
+            //prefRepository.setToken(x.toString())
+            //println(TOKEN)
+        })
     }
 
 }
