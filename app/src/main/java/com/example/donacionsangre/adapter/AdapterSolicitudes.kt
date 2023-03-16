@@ -4,11 +4,9 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat.startActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
@@ -30,6 +28,8 @@ class AdapterSolicitudes(
         val textView_SolicitudDes:TextView=view.findViewById(R.id.txtSolicitud_Desc)
         val buttonShare: ImageButton = view.findViewById(R.id.butonShare)
         val ImagenSangre : ImageView = view.findViewById(R.id.img_tipoSangre)
+//        val ImagenBasurero_Gris : ImageView = view.findViewById(R.id.img_basurero_gris)
+//        val ImagenBasurero_Rosado : ImageView = view.findViewById(R.id.img_basurero_rosado)
 
 
     }
@@ -50,6 +50,7 @@ class AdapterSolicitudes(
         6 to R.drawable.ab_,
         7 to R.drawable.o_plus,
         8 to R.drawable.o_
+
     )
     override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
         val item = dataset?.get(position)

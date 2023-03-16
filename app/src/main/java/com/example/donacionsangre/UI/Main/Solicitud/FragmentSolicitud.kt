@@ -19,22 +19,24 @@ import com.example.donacionsangre.databinding.FragmentSolicitudBinding
 class FragmentSolicitud : Fragment() {
     private lateinit var viewModel: FragmentSolicitudViewModel
     private lateinit var binding : FragmentSolicitudBinding
+
     private var contador = 1
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentSolicitudBinding.inflate(inflater,container,false)
-        val botonCheck = binding.imgCheck
-
+//        var botonBasureroGris = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_gris)
+//        var botonBasureroRosado = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_rosado)
         binding.imgNoCheck.setOnClickListener() {
             if (contador % 2 != 0) {
                 contador++
                 binding.imgNoCheck.visibility = View.GONE
                 binding.imgCheck.visibility = View.VISIBLE
-
-
-
+                viewModel.getFiltrar()
+//
+//                botonBasureroGris.visibility=View.GONE
+//                botonBasureroRosado.visibility=View.VISIBLE
             }
         }
         binding.imgCheck.setOnClickListener() {
@@ -42,9 +44,11 @@ class FragmentSolicitud : Fragment() {
                 contador++
                 binding.imgNoCheck.visibility = View.VISIBLE
                 binding.imgCheck.visibility = View.GONE
+                viewModel.getSolicitudes()
+//                botonBasureroRosado.visibility=View.GONE
+//                botonBasureroGris.visibility=View.VISIBLE
             }
         }
-//
         return binding.root
     }
 

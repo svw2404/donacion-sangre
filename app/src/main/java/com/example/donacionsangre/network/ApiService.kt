@@ -23,6 +23,9 @@ private val retrofit = Retrofit.Builder()
 interface ApiService {
     @GET("solicitudes")
     fun getSolicitudes(): Call<SolicitudesResponse>
+
+    @GET("solicitudes-protegido")
+    fun getFiltrar(@Header("Authorization") authorization: String): Call<SolicitudesResponse>
     @GET("locales")
     fun getLocales(): Call<LocalesResponse>
     @POST("login")
