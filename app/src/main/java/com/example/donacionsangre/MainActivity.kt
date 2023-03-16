@@ -1,20 +1,26 @@
 package com.example.donacionsangre
 
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
+import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
+import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
+
+//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.google.android.material.bottomnavigation.BottomNavigationView
+
 @Suppress("DEPRECATION")
 class MainActivity : AppCompatActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -43,6 +49,16 @@ class MainActivity : AppCompatActivity() {
                     selectedFragment = FragmentCertificado()
                     supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
+                    selectedFragment = FragmentPerfil()
+//                    selectedFragment = FragmentPerfil()
+                 //  supportActionBar?.title = "Timba";  // provide compatibility to all the versions
+                    supportActionBar?.setCustomView(R.layout.action_bar);
+                    //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                    supportActionBar?.title = "Donacion Sangre Paraguay"
+                    //supportActionBar?.
+                    //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                    //selectedFragment = FragmentLogin()
+
                     selectedFragment = FragmentPerfil()
                     val actionBar = supportActionBar
                     actionBar!!.title = "Perfil"
@@ -73,7 +89,3 @@ class MainActivity : AppCompatActivity() {
         }
     }
 }
-
-
-
-

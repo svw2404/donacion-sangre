@@ -15,7 +15,7 @@ import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
-import com.example.donacionsangre.databinding.FragmentPerfilBinding
+
 import kotlinx.coroutines.newSingleThreadContext
 import java.util.*
 import kotlin.collections.HashMap
@@ -41,8 +41,8 @@ class FragmentEditarInfo : Fragment() {
     val regex_celular = Regex("09([6-9])([0-9]{7})")
     val regex_email = Regex("(.*)@([A-z]*)[.]([A-z]{1,4}|([A-z]{1,4}).([A-z]{1,4}))")
     val regex_ruc = Regex("(([1-9])[0-9]*)-([0-9])")
-    val regex_nombre = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
-    val regex_apellido = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
+    val regex_nombre = Regex("([A-z]{1,})|([A-z]{1,})([ ](A-z]{1,}){1,})")
+    val regex_apellido = Regex("([A-z]{1,})|([A-z]{1,})([ ](A-z]{1,}){1,})")
     var days = 0
     private lateinit var viewModel: FragmentEditarInfoViewModel
     private lateinit var fc: FragmentCertificado
@@ -190,7 +190,9 @@ class FragmentEditarInfo : Fragment() {
                     Toast.LENGTH_SHORT
                 ).show()
 
-                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
+
+
+                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.entries.find { it.value == sex?.getSelectedItem() }?.key.toString(),
                     date.text.toString(), email.text.toString())
                     //fc.setUser(info)
                     viewModel.putInfos(info)

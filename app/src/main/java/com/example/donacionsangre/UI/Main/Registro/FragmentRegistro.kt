@@ -1,0 +1,129 @@
+package com.example.donacionsangre.UI.Main.Registro
+
+import android.app.DatePickerDialog
+import android.content.Context
+import androidx.lifecycle.ViewModelProvider
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Toast
+import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Registro.model.Registro
+import com.example.donacionsangre.databinding.FragmentRegistroBinding
+import java.util.*
+import java.util.regex.Pattern
+
+class FragmentRegistro : Fragment() {
+
+    companion object {
+        fun newInstance() = FragmentRegistro()
+    }
+    private lateinit var context: Context
+    private lateinit var viewModel: FragmentRegistroViewModel
+    private lateinit var binding: FragmentRegistroBinding
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = FragmentRegistroBinding.inflate(inflater, container, false)
+
+        binding.fechaDeNacimiento.setOnClickListener {
+            val myCalendar = Calendar.getInstance()
+            val year = myCalendar.get(Calendar.YEAR)
+            val month = myCalendar.get(Calendar.MONTH)
+            val day = myCalendar.get(Calendar.DAY_OF_MONTH)
+            DatePickerDialog(
+                context,
+                DatePickerDialog.OnDateSetListener { view, year, month, day ->
+                    binding.fechaDeNacimiento.setText("$day/${month + 1}/$year")
+
+                },
+                year,
+                month,
+                day
+            ).show()
+        }
+        var msg: String
+        inicializarSexo()
+        binding.registrarseBtn.setOnClickListener {
+
+            if (validateEmail(binding.email2.text.toString())) {
+                //var login: Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+                msg =
+                    "El email ingresado es: ${binding.email2?.text} y la password es: ${binding.contraseA.editText?.text}"
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+                println(msg)
+            } else {
+                msg = "El email ingresado no es correcto"
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+                println(msg)
+            }
+
+            var sexo = if (binding.sexo.selectedItem.toString() == "Masculino") {
+                "M"
+            } else {
+                "F"
+            }
+            println(sexo)
+            //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            //var obj = Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            var registro = Registro(
+                binding.nombres.text.toString(),
+                binding.apellidos.text.toString(),
+                binding.password2.text.toString(),
+                binding.email2.text.toString(),
+                binding.fechaDeNacimiento.text.toString(),
+                sexo,
+                binding.cedula.text.toString()
+            )
+            viewModel.enviarRegistro(registro)
+        }
+
+        return binding.root
+    }
+
+    fun validateEmail(text: String): Boolean{
+        val p = Pattern.compile("[\\d\\w]+@[\\w]+\\.((com)|(com\\.[a-z]{2,}))")
+        val m = p.matcher(text)
+        return m.matches()
+    }
+
+    fun inicializarSexo(): String{
+        var sexo: String = "0"//= binding.sexo.selectedItem.toString()
+        val sexoArr = resources.getStringArray(R.array.sexoArr)
+        if (binding.sexo != null) {
+            val adapter = ArrayAdapter(context,
+                android.R.layout.simple_spinner_item, sexoArr)
+                binding.sexo.adapter = adapter
+                binding.sexo.onItemSelectedListener = object :
+                AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>,
+                                            view: View, position: Int, id: Long) {
+                    Toast.makeText(context, sexoArr[position], Toast.LENGTH_SHORT).show()
+
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>) {
+                    //Toast.makeText(this@MainActivity, "You must select something")
+                }
+            }
+        }
+        return sexo
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        viewModel = ViewModelProvider(this).get(FragmentRegistroViewModel::class.java)
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        this.context = context
+    }
+
+}
