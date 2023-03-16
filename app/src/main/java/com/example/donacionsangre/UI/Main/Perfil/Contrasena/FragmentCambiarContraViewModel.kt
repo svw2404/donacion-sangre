@@ -1,19 +1,17 @@
 package com.example.donacionsangre.UI.Main.Perfil.Contrasena
 
 import android.app.Application
-import android.content.Context
 import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import com.example.donacionsangre.network.Api
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-class FragmentCambiarContraViewModel(application: Application) : AndroidViewModel(application) {
 
-//lateinit var context: Context
+class FragmentCambiarContraViewModel(application: Application):AndroidViewModel(application){
 
+    val datos_pass = MutableLiveData<Password>()
 
     fun cambiarP(password: Password) {
         val context = getApplication<Application>().applicationContext
@@ -40,6 +38,4 @@ class FragmentCambiarContraViewModel(application: Application) : AndroidViewMode
             }
         })
     }
-
-
 }

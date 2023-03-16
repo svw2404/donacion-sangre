@@ -70,7 +70,7 @@
             android:ems="10"
             android:id="@+id/spinner_container"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView2"
+            app:layout_constraintTop_toBottomOf="@+id/textNombre"
 
             android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
@@ -253,7 +253,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
-            android:id="@+id/textView2"
+            android:id="@+id/textNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Apellidos"
@@ -272,8 +272,8 @@
             android:textColor="@android:color/holo_green_light"
             android:textSize="20sp"
             android:visibility="invisible"
-            app:layout_constraintBottom_toBottomOf="@+id/textView2"
-            app:layout_constraintStart_toEndOf="@+id/textView2"
+            app:layout_constraintBottom_toBottomOf="@+id/textNombre"
+            app:layout_constraintStart_toEndOf="@+id/textNombre"
             />
 
         <com.google.android.material.textfield.TextInputLayout

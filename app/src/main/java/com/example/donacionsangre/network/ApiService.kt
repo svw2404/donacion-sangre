@@ -1,6 +1,7 @@
 package com.example.donacionsangre.network
-import com.example.donacionsangre.UI.Main.Login.model.Login
-import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.LoginResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.EmailResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status
@@ -42,6 +43,10 @@ interface ApiService {
     @POST("cambiar-password/")
     fun postCambiarPass(@Header("Authorization") authorization: String, @Body password: Password): Call<Status>
     //fun enviarDatosLogin(email: String, password: String): Call<LoginResponse> ?
+
+    @POST("reset-password/")
+    fun enviarPass(@Body emailResponse: EmailResponse): Call<EmailResponse>
+
 }
 
 object Api {
