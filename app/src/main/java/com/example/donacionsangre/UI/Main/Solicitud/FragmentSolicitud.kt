@@ -2,10 +2,8 @@ package com.example.donacionsangre.UI.Main.Solicitud
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.*
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.ImageButton
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
@@ -20,6 +18,7 @@ import com.example.donacionsangre.databinding.FragmentSolicitudBinding
 class FragmentSolicitud : Fragment() {
     private lateinit var viewModel: FragmentSolicitudViewModel
     private lateinit var binding : FragmentSolicitudBinding
+
     var prefRepository: PrefRepository? = null
     private var contador = 1
     override fun onCreateView(
@@ -50,6 +49,7 @@ class FragmentSolicitud : Fragment() {
 //                botonBasureroGris.visibility=View.VISIBLE
             }
         }
+
         return binding.root
     }
 
@@ -63,5 +63,8 @@ class FragmentSolicitud : Fragment() {
             recyclerView.setHasFixedSize(true)
         })
         viewModel.getSolicitudes()
+    }
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.menu_mas, menu)
     }
 }
