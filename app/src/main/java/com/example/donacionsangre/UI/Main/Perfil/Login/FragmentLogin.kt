@@ -82,11 +82,16 @@ class FragmentLogin : Fragment() {
             val token = viewModel.logins.value?.token
 //            prefRepository?.getToken()
             if(token != null) {
-                prefRepository?.setToken(viewModel.logins.value?.token .toString())
+                prefRepository?.setToken(viewModel.logins.value?.token.toString())
+
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container, FragmentPerfil())?.commit()
             } else {
-                // todo: Toast correo o contraseñasincorrecta
+                Toast.makeText(
+                    context,
+                    "Correo o contraseña incorrecta",
+                    Toast.LENGTH_SHORT
+                ).show()
 
             }
 
