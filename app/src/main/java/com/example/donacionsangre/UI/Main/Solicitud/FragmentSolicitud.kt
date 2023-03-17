@@ -29,6 +29,7 @@ class FragmentSolicitud : Fragment() {
         binding = FragmentSolicitudBinding.inflate(inflater,container,false)
 //        var botonBasureroGris = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_gris)
 //        var botonBasureroRosado = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_rosado)
+        setHasOptionsMenu(true)
         binding.imgNoCheck.setOnClickListener() {
             if (contador % 2 != 0) {
                 contador++
@@ -66,5 +67,11 @@ class FragmentSolicitud : Fragment() {
     }
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.menu_mas, menu)
+    }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        var fr = getFragmentManager()?.beginTransaction()
+        fr?.replace(R.id.container, FragmentNuevaSolicitud())
+        fr?.commit()
+        return true
     }
 }

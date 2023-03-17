@@ -13,6 +13,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
@@ -51,6 +52,7 @@ class FragmentNuevaSolicitud : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
+        (activity as AppCompatActivity).supportActionBar?.title = "Generar Nueva solicitud"
         val listaSangre = arrayOf("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
         var nuevaSolicitud = FragmentSolicitud()
         date = binding.editFechaLimite
