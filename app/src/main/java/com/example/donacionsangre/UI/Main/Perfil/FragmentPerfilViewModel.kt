@@ -33,7 +33,7 @@ class FragmentPerfilViewModel: ViewModel() {
                 println("sexo ${response.body()?.sexo}")
                 val info_objeto = Info(response.body()?.nombre.toString(),response.body()?.apellido.toString(),
                     response.body()?.sexo.toString(), response.body()?.fecha_nacimiento.toString(), response.body()?.correo.toString(),
-                    response.body()?.nro_cedula.toString(), response.body()?.ult_vez_donado.toString())
+                    response.body()?.nro_cedula.toString(), response.body()?.ult_vez_donado.toString(), response.body()?.id!!)
 
                 if(response.body()?.nombre != null) {
                     info.value = info_objeto

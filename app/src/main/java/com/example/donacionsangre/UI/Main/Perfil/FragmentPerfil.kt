@@ -81,6 +81,7 @@ class FragmentPerfil : Fragment() {
             binding.textNacimiento.text = viewModel.info.value?.fecha_nacimiento
             binding.textEmail.text = viewModel.info.value?.correo
             binding.textCedula.text = viewModel.info.value?.nro_cedula
+            val IDcreador: Int? = viewModel.info.value?.id
             if (viewModel.info.value?.ult_vez_donado !="null"){
                 binding.textUltDonacion.text = viewModel.info.value?.ult_vez_donado
             }
@@ -96,7 +97,10 @@ class FragmentPerfil : Fragment() {
                 binding.textSexo.text = "Femenino"
             }
 
+            if(viewModel.info.value?.id != null) {
+                prefRepository?.setID(viewModel.info.value?.id.toString())
 
+            }
 
         })
 

@@ -9,10 +9,8 @@ import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
-import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
-import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 

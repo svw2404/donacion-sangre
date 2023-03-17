@@ -24,6 +24,8 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.DELETE
+import retrofit2.http.Path
 
 private const val BASE_URL = "http://192.168.16.90:8000/api/"
 private val retrofit = Retrofit.Builder()
@@ -62,6 +64,8 @@ interface ApiService {
     @POST("reset-password/")
     fun enviarPass(@Body emailResponse: EmailResponse): Call<EmailResponse>
 
+    @DELETE("solicitudes/{id}")
+    fun eliminarSolicitud(@Path("id") id: Int, @Header("Authorization") authorization: String): Call<SolicitudesResponse>
 
 }
 

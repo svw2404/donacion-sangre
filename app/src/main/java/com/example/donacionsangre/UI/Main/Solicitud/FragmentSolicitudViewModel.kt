@@ -49,6 +49,7 @@ class FragmentSolicitudViewModel: ViewModel() {
             ) {
                 if(response.body()?.data != null) {
                     _solicitudes.value?.clear()
+
                     _solicitudes.value = response.body()?.data
                 }
             }
@@ -59,4 +60,26 @@ class FragmentSolicitudViewModel: ViewModel() {
         })
     }
 
+    fun eliminarSolicitud(token:String, id: Int){
+        val response = Api.retrofitService.eliminarSolicitud(id, "Bearer "+ token)
+        response.enqueue(object: Callback<SolicitudesResponse>{
+
+            override fun onResponse(
+                call: Call<SolicitudesResponse>,
+                response: Response<SolicitudesResponse>
+            ) {
+                if(response.body()?.data != null) {
+                    _solicitudes.value?.clear()
+                    _solicitudes.value = response.body()?.data
+                }
+            }
+            override fun onFailure(call: Call<SolicitudesResponse>, t: Throwable) {
+                println(t)
+            }
+
+        })
+
+
+
+    }
 }

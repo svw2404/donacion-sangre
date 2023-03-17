@@ -42,14 +42,14 @@
                 android:layout_marginLeft="40dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/basurero_gris_48px"></ImageButton>
-<!--            <ImageButton-->
-<!--                android:id="@+id/img_basurero_rosado"-->
-<!--                android:layout_width="30dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:visibility="gone"-->
-<!--                android:layout_marginLeft="40dp"-->
-<!--                android:layout_marginTop="10dp"-->
-<!--                android:background="@drawable/basurero_rosado_48px"></ImageButton>-->
+            <ImageButton
+                android:id="@+id/img_basurero_rosado"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:visibility="gone"
+                android:layout_marginLeft="40dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/basurero_rosado_48px"></ImageButton>
 
             <ImageButton
                 android:id="@+id/butonShare"

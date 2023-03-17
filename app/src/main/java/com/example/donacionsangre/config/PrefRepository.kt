@@ -47,6 +47,14 @@ class PrefRepository(val context: Context) {
 
     fun getToken() = TOKEN.getString()
 
+    fun setID(msg: String?) {
+        msg?.let { ID.put(it)}
+    }
+
+    fun getID() = ID.getString()
+
+
+
     fun clearData() {
         editor.clear()
         editor.commit()

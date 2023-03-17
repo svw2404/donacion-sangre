@@ -7,17 +7,20 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
+import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
+import com.example.donacionsangre.config.PrefRepository
 
 class AdapterSolicitudes(
     private val context: FragmentSolicitud,
     private val dataset: ArrayList<Solicitud>?,
+    private val viewModelSolicitud: FragmentSolicitudViewModel?
     ): RecyclerView.Adapter<AdapterSolicitudes.ItemViewHolder>() {
-
-
+    var prefRepository: PrefRepository? = null
     class ItemViewHolder(private val view: View) : RecyclerView.ViewHolder(view) {
         val textView_Nombre:TextView=view.findViewById(R.id.txt_Nombre_Apellido)
         val textView_Telefono:TextView=view.findViewById(R.id.txtNroTelefono)
@@ -28,15 +31,19 @@ class AdapterSolicitudes(
         val textView_SolicitudDes:TextView=view.findViewById(R.id.txtSolicitud_Desc)
         val buttonShare: ImageButton = view.findViewById(R.id.butonShare)
         val ImagenSangre : ImageView = view.findViewById(R.id.img_tipoSangre)
-//        val ImagenBasurero_Gris : ImageView = view.findViewById(R.id.img_basurero_gris)
-//        val ImagenBasurero_Rosado : ImageView = view.findViewById(R.id.img_basurero_rosado)
-
+        val ImagenBasurero_Gris : ImageView = view.findViewById(R.id.img_basurero_gris)
+        val ImagenBasurero_Rosado : ImageView = view.findViewById(R.id.img_basurero_rosado)
 
     }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {
-        val adapterLayout = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_solicitud, parent, false)
-        return ItemViewHolder(adapterLayout)
+
+        prefRepository = context?.let { it.context?.let { it1 -> PrefRepository(it1) } }
+
+
+
+        return ItemViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.item_solicitud, parent, false))
+
+
     }
     override fun getItemCount(): Int {
         return dataset?.size ?: 0
@@ -50,11 +57,12 @@ class AdapterSolicitudes(
         6 to R.drawable.ab_,
         7 to R.drawable.o_plus,
         8 to R.drawable.o_
-
     )
     override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
         val item = dataset?.get(position)
+
         if (item != null) {
+
             holder.textView_Nombre.text = item.nombre_apellido_donatario
             holder.textView_Telefono.text = item.telefono_contacto
             holder.textView_CI.text = item.cedula_donatario
@@ -70,7 +78,30 @@ class AdapterSolicitudes(
                 shareIntent
                 context.startActivity(shareIntent)
         }
+
+            if (item.creado_por.toString() == prefRepository?.getID()){
+                holder.ImagenBasurero_Gris.visibility=View.GONE
+                holder.ImagenBasurero_Rosado.visibility=View.VISIBLE
+
+                holder.ImagenBasurero_Rosado.setOnClickListener{
+                    viewModelSolicitud?.eliminarSolicitud(prefRepository?.getToken()!!, item.id)
+                    if (context.imgNoCheck.visibility == View.VISIBLE){
+                        viewModelSolicitud?.getSolicitudes()
+                    }
+                    else{
+                        viewModelSolicitud?.getFiltrar(prefRepository?.getToken().toString())
+                    }
+                }
+            }
+
+            else{
+                holder.ImagenBasurero_Gris.visibility=View.VISIBLE
+                holder.ImagenBasurero_Rosado.visibility=View.GONE
+
+            }
+
+
         }
+
     }
 }
-

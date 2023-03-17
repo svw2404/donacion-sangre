@@ -10,14 +10,11 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelStoreOwner
-import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
 
-import kotlinx.coroutines.newSingleThreadContext
 import java.util.*
 import kotlin.collections.HashMap
 
