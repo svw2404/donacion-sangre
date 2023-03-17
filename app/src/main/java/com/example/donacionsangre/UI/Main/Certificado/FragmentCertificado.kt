@@ -3,6 +3,7 @@ package com.example.donacionsangre.UI.Main.Certificado
 import android.os.Bundle
 import android.view.*
 import android.widget.ImageButton
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -16,18 +17,14 @@ import com.example.donacionsangre.adapter.AdapterDatoscerti
 import com.example.donacionsangre.databinding.FragmentCertificadoBinding
 
 
+@Suppress("DEPRECATION")
 class FragmentCertificado : Fragment(){
     private lateinit var viewModel: FragmentCertificadoViewModel
-//    private lateinit var viewModel2: FragmentEditarInfoViewModel
-//    private lateinit var editarinfo:  Editar
-    //var getUser = FragmentEditarInfo()
     private lateinit var flechita: ImageButton
     private lateinit var binding: FragmentCertificadoBinding
     var cont=2
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //editarinfo =  Editar("", "", "", "","")
-
     }
 
     override fun onCreateView(
@@ -51,32 +48,23 @@ class FragmentCertificado : Fragment(){
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentCertificadoViewModel::class.java)
-        //viewModel2 = ViewModelProvider(this).get(FragmentEditarInfoViewModel::class.java)
 
         viewModel.certificados.observe(viewLifecycleOwner, Observer { it ->
             val recyclerView =binding.recyclerviewCertificados.findViewById<RecyclerView>(R.id.recyclerviewCertificados)
             val myDataset2 = viewModel.certificados.value
-            //println(getUser.getUser())
-            //viewModel2.putInfos(getUser.getUser())
-//            recibirUser(editarinfo)
-//            println(recibirUser(editarinfo))
             recyclerView.adapter = AdapterDatoscerti(this, myDataset2)
             recyclerView.setHasFixedSize(true)
         })
         viewModel.getCertificados()
     }
 
-//    fun recibirUser(editar: Editar): Editar {
-//        this.editarinfo = editar
-//        println("adentro del editar: $editarinfo")
-//        return editarinfo
-//    }
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.menu_aggcertificado, menu)
     }
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         var fr = getFragmentManager()?.beginTransaction()
         fr?.replace(R.id.container, GenerarCertificado())
+        fr?.addToBackStack(null)
         fr?.commit()
         return true
     }
