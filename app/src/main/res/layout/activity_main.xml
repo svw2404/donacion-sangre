@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     tools:context="com.example.donacionsangre.MainActivity">
 
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         style="@style/Widget.MaterialComponents.BottomNavigationView.Colored"

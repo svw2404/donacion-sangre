@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.view.*
 import android.widget.*
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.ActionBar
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -33,6 +35,9 @@ class GenerarCertificado : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         binding= FragmentGenerarCertificadoBinding.inflate(inflater, container, false)
+        (activity as AppCompatActivity).supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+        (activity as AppCompatActivity).supportActionBar?.title = "Generar Certificado"
+//        (activity as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
         txtfecha=binding.editTextDate.findViewById(R.id.editTextDate)
         dpfecha=binding.dpfecha.findViewById(R.id.dpfecha)
         camposlocales=binding.spgenerarcertis.findViewById(R.id.spgenerarcertis)
@@ -80,16 +85,6 @@ class GenerarCertificado : Fragment() {
                 ArrayAdapter(context4, android.R.layout.simple_spinner_item, listaLocales)
             binding.spgenerarcertis?.adapter = adaptadorLocales
         })
-    }
-    private fun validaciondate(): Boolean {
-        val date =binding.editTextDate.text.toString()
-        return if(date.isEmpty()){
-            binding.editTextDate.error="Obligatorio"
-            false
-        } else{
-            binding.editTextDate.error = null
-            true
-        }
     }
     override fun onAttach(context: Context) {
         val onAttach = super.onAttach(context)
