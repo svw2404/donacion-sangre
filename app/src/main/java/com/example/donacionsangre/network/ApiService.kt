@@ -4,8 +4,6 @@ import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status
-import com.example.donacionsangre.UI.Main.Registro.model.Registro
-import com.example.donacionsangre.UI.Main.Registro.model.RegistroResponse
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit
@@ -25,6 +23,16 @@ private val retrofit = Retrofit.Builder()
 interface ApiService {
     @GET("solicitudes")
     fun getSolicitudes(): Call<SolicitudesResponse>
+
+    @POST("editar-perfil/")
+    fun putInfo(@Header("Authorization") authorization: String, @Body user: Editar): Call<EditarResponse>
+
+
+    @GET("user/")
+    fun getInfoUsuario(@Header("Authorization") authorization: String): Call<Info>
+
+    @GET("solicitudes-protegido")
+    fun getFiltrar(@Header("Authorization") authorization: String): Call<SolicitudesResponse>
     @GET("locales")
     fun getLocales(): Call<LocalesResponse>
     @POST("login")
@@ -35,6 +43,10 @@ interface ApiService {
 
     @POST("registro")
     fun enviarRegistro(@Body registro: Registro): Call<RegistroResponse>
+
+    @POST("reset-password/")
+    fun enviarPass(@Body emailResponse: EmailResponse): Call<EmailResponse>
+
 }
 
 object Api {
