@@ -1,21 +1,14 @@
 package com.example.donacionsangre
 
-import androidx.appcompat.app.AppCompatActivity
+//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuInflater
 import android.view.MenuItem
+import androidx.appcompat.app.ActionBar
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
-import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
-import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
-import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
-import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
-
-//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
-
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -28,8 +21,11 @@ class MainActivity : AppCompatActivity() {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.container, FragmentMapa.newInstance())
                 .commitNow()
-            val actionBar = supportActionBar
-            actionBar!!.title = "Mapa"
+            supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+            supportActionBar?.setCustomView(R.layout.nombreactionbarmapa)
+            //supportActionBar?.setDisplayHomeAsUpEnabled(true);
+//            val actionBar = supportActionBar
+//            actionBar!!.title = "Mapa"
         }
 
         val navListener =
@@ -39,26 +35,31 @@ class MainActivity : AppCompatActivity() {
                 val itemId = item.itemId
                 if (itemId == R.id.Mapa) {
                     selectedFragment = FragmentMapa()
-                    val actionBar = supportActionBar
-                    actionBar!!.title = "Mapa"
+                    supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+                    supportActionBar?.setCustomView(R.layout.nombreactionbarmapa)
+//                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
                 } else if (itemId == R.id.Solicitud) {
                     selectedFragment = FragmentSolicitud()
-                    val actionBar = supportActionBar
-                    actionBar!!.title = "Solicitudes"
+                    supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+                    supportActionBar?.setCustomView(R.layout.nombreactionbarsolicitudes)
+//                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
                 } else if (itemId == R.id.Certificado) {
                     selectedFragment = FragmentCertificado()
-                    supportActionBar?.title= "Certificado"
+                    supportActionBar?.setCustomView(R.layout.nombreactionbarcertificado)
+                   // supportActionBar?.setDisplayHomeAsUpEnabled(true)
                 } else if (itemId == R.id.Perfil) {
                     selectedFragment = FragmentPerfil()
+                    supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+                    supportActionBar?.setCustomView(R.layout.nombreactionbarperfil)
+//                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
 //                    selectedFragment = FragmentPerfil()
                  //  supportActionBar?.title = "Timba";  // provide compatibility to all the versions
-                    supportActionBar?.setCustomView(R.layout.action_bar);
+                   // supportActionBar?.setCustomView(R.layout.action_bar);
                     //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
-                    supportActionBar?.title = "Donacion Sangre Paraguay"
+                    //supportActionBar?.title = "Donacion Sangre Paraguay"
                     //supportActionBar?.
                     //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
                     //selectedFragment = FragmentLogin()
-
                     selectedFragment = FragmentPerfil()
                     val actionBar = supportActionBar
                     actionBar!!.title = "Perfil"
@@ -72,20 +73,29 @@ class MainActivity : AppCompatActivity() {
         bottomNav.setOnNavigationItemSelectedListener(navListener)
     }
 
-    fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        inflater.inflate(R.menu.mapa, menu)
-    }
-    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
-        R.id.btnrecomendaciones -> {
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.container, Recomendaciones.newInstance())
-                .commitNow()
-            true
+//    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
+//        R.id.btnrecomendaciones -> {
+//            val actionBar = supportActionBar
+//            actionBar!!.title = "Recomendaciones"
+//            supportFragmentManager.popBackStack()
+//            supportFragmentManager.beginTransaction()
+//                .replace(R.id.container, Recomendaciones3())
+//                .commitNow()
+//            true
+//        }
+//        else -> {
+//            supportActionBar?.setDisplayHomeAsUpEnabled(true)
+//            super.onOptionsItemSelected(item)
+//        }
+//    }
+override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    when (item.itemId) {
+        android.R.id.home -> {
+            supportFragmentManager.popBackStack()
+            return true
         }
-        else -> {
-            // If we got here, the user's action was not recognized.
-            // Invoke the superclass to handle it.
-            super.onOptionsItemSelected(item)
-        }
     }
+    return false
+}
+
 }
