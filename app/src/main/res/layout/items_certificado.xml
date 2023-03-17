@@ -8,8 +8,8 @@
     android:layout_height="400dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="343dp"
-        android:layout_height="320dp"
+        android:layout_width="338dp"
+        android:layout_height="307dp"
         android:background="@drawable/border_recycler_view"
         tools:ignore="MissingConstraints"
         tools:layout_editor_absoluteX="33dp"

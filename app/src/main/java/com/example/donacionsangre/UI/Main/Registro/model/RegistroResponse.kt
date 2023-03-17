@@ -29,15 +29,3 @@ data class Registro(
 
 
     ): Serializable
-
-/*
-"name": "Alan",
-    "surname": "Benitez",
-    "password": "123",
-    "email": "alan@gmail.comm",
-    "fecha_nacimiento": "1998-12-09",
-    "sexo": "M",
-    "nro_cedula": "5166543"
-
-
- */
