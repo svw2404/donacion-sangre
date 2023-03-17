@@ -1,10 +1,12 @@
 package com.example.donacionsangre.UI.Main.Mapa
 
 
+import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.RelativeLayout
@@ -12,9 +14,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
-import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
-import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
-import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
+import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.databinding.FragmentMapaBinding
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -26,7 +26,6 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class FragmentMapa : Fragment(), OnMapReadyCallback {
     private lateinit var viewModel: FragmentMapaViewModel
@@ -44,20 +43,9 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
         savedInstanceState: Bundle?
     ): View {
         super.onCreate(savedInstanceState)
-
         binding = FragmentMapaBinding.inflate(inflater,container,false)
-//        val buttonVerMas: Button =
         configureMaps(savedInstanceState)
-//        Api.retrofitService.getSolicitudes().enqueue(object: Callback<String> {
-//            override fun onResponse(call: Call<String>, response: Response<String>){
-//                binding.mensaje.text = response.body()
-//            }
-//            override fun onFailure(call: Call<String>,t:Throwable){
-//                binding.mensaje.text = " "
-//            }
-//        })
         return binding.root
-
     }
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
@@ -71,7 +59,6 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
         })
         viewModel.getLocales()
     }
-
     override fun onMapReady(googleMap: GoogleMap) {
         googleMap.let {
             map = it
@@ -93,7 +80,6 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
             MapsInitializer.initialize(requireActivity().applicationContext)
 
             MapView?.getMapAsync(this)
-            //Button Center Location:
             val locationButton =
                 (binding.mapViewFragment.findViewById<View>(Integer.parseInt("1"))?.parent as View).findViewById<View>(
                     Integer.parseInt("2")
@@ -113,16 +99,54 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
             if (marker != null) {
                 marker.title = local.local_donacion
                 markerList.add(marker)
+                //onAlertDialog(marker, local)
             }
         }
         map.setOnMarkerClickListener { marker ->
             println(marker.title)
             marker.showInfoWindow()
+            onAlertDialog(marker, viewModel.locales.value)
             true
         }
+    }
+    fun onAlertDialog(marker: Marker, local: ArrayList<Locales>?) {
+        val builder = AlertDialog.Builder(context)
+        if (local != null) {
+            for(i in 0 until local.size){
+                println(local.get(i))
+                if (local[i].local_donacion == marker.title){
+                    builder.setTitle(marker.title)
+                    builder.setMessage("Direccion: ${local[i].direccion} \nHorario: ${local.get(i).hora_apertura}:00 - ${local.get(i).hora_cierre}:00" )
+                    builder.setPositiveButton(
+                        "Ok") { dialog, id ->
+                    }
+                    builder.setNegativeButton(
+                        "Ir") { dialog, id ->
+                        val coordenadas = local.get(i)?.latitud.toString()+","+local.get(i)?.longitud.toString()
+                        val IntentUbi = Uri.parse("geo:0,0?q=$coordenadas")
 
+                        val mapIntent = Intent(Intent.ACTION_VIEW, IntentUbi)
+                        mapIntent.setPackage("com.google.android.apps.maps")
+                        context?.startActivity(mapIntent)
+                        }
+                    builder.show()
+                    break
+                }
+            }
+        }
+    }
+    fun zoomMap(){
+        viewModel.locales.value?.forEach { local ->
+            val latLng = LatLng(local.latitud.toDouble(), local.longitud.toDouble())
+            map.animateCamera(
+                CameraUpdateFactory.newLatLngZoom(latLng, 14f),
+                4000,
+                null
+            )
+        }
 
-//        map.animateCamera(
+    }
+    //        map.animateCamera(
 //            CameraUpdateFactory.newLatLngZoom(cantaro, 14f),
 //            4000,
 //            null
@@ -132,36 +156,4 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
 //            4000,
 //            null
 //        )
-    }
-
-    /*
-    val markerLamda = fun(marker: String) {
-        _binding.linearInfoMarker.visibility = View.VISIBLE
-        _binding.linearInfoMarker.startAnimation(
-            _binding.linearInfoMarker.animationCreate(
-                R.anim.slide_up
-            )
-        )
-        val cityObject = listCitys.find { it.description == marker }
-        if (cityObject != null){
-            _binding.tvCiudad.text = cityObject.description
-            cityObject.quality.index.let {
-                this.textsAQI(
-                    _binding.tvDescripcion,
-                    _binding.iconInfo,
-                    _binding.tvQquality,
-                    it
-                )
-            }
-            GoogleMap.animateCamera(
-                CameraUpdateFactory.newLatLngZoom(
-                    LatLng(
-                        cityObject.latitude,
-                        cityObject.longitude
-                    ), zoomMap ?: 13f
-                )
-            )
-        }
-        markerList.find { it.title  == marker }?.showInfoWindow()
-     */
 }

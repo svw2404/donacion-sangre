@@ -7,16 +7,22 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
 import com.example.donacionsangre.UI.Main.Mapa.model.Locales
+import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+
+
 
 class AdapterLocales(
     private val context: FragmentMapa,
     private val dataset: ArrayList<Locales>?,
-    private val map: GoogleMap?=null
+    private val map: GoogleMap?=null,
     ): RecyclerView.Adapter<AdapterLocales.ItemViewHolder>() {
         class ItemViewHolder(private val view: View, maps: GoogleMap?=null) : RecyclerView.ViewHolder(view) {
             val textView1: TextView = view.findViewById(R.id.idHora)
@@ -62,8 +68,21 @@ class AdapterLocales(
             context.startActivity(mapIntent)
         }
         holder.buttonVerMas.setOnClickListener { view ->
-//            holder.maps?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(local.latitude,local.longitude), 13f))
-//            fragment.markerLamda(local.description)
+            val LatLong = item?.latitud?.let {
+                item?.longitud?.let { it1 ->
+                    LatLng(
+                        it.toDouble(),
+                        it1.toDouble()
+                    )
+                }
+            }
+            if (LatLong != null) {
+                map?.animateCamera(
+                    CameraUpdateFactory.newLatLngZoom(LatLong, 17f),
+                    2000,
+                    null
+                )
+            }
         }
     }
 }
