@@ -12,6 +12,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Registro.model.Registro
 import com.example.donacionsangre.databinding.FragmentRegistroBinding
 import java.util.*
@@ -50,12 +51,25 @@ class FragmentRegistro : Fragment() {
         var msg: String
         inicializarSexo()
         binding.registrarseBtn.setOnClickListener {
-
+            var success = false
+            if (binding.nombres.text.toString().isEmpty() ||
+                binding.apellidos.text.toString().isEmpty() ||
+                binding.cedula.toString().isEmpty() ||
+                binding.sexo.toString().isEmpty() ||
+                binding.fechaDeNacimiento.text.toString().isEmpty() ||
+                binding.email2.text.toString().isEmpty() ||
+                binding.password2.text.toString().isEmpty() ||
+                binding.confirmPassword2.text.toString().isEmpty()){
+                msg = "Favor completar campos requeridos"
+                    Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+                }
+            else{
+                success = true
+            }
             if (validateEmail(binding.email2.text.toString())) {
                 //var login: Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-                msg =
-                    "El email ingresado es: ${binding.email2?.text} y la password es: ${binding.contraseA.editText?.text}"
-                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+                msg = "El email ingresado es: ${binding.email2?.text} y la password es: ${binding.contraseA.editText?.text}"
+                //Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 println(msg)
             } else {
                 msg = "El email ingresado no es correcto"
@@ -82,6 +96,10 @@ class FragmentRegistro : Fragment() {
                 binding.cedula.text.toString()
             )
             viewModel.enviarRegistro(registro)
+            if(success){
+                activity?.supportFragmentManager?.beginTransaction()
+                    ?.replace(R.id.container, FragmentPerfil())?.commitNow()
+            }
         }
 
         return binding.root
