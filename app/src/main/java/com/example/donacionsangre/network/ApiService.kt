@@ -1,9 +1,15 @@
 package com.example.donacionsangre.network
-import com.example.donacionsangre.UI.Main.Login.model.Login
-import com.example.donacionsangre.UI.Main.Login.model.LoginResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.LoginResponse
+import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.EmailResponse
+import com.example.donacionsangre.UI.Main.Perfil.model.Info
+import com.example.donacionsangre.UI.Main.Registro.model.Registro
+import com.example.donacionsangre.UI.Main.Registro.model.RegistroResponse
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Retrofit

@@ -13,6 +13,8 @@ import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
 import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.FragmentRecuperarContra
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
+import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLoginViewModel
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.config.TOKEN
@@ -37,6 +39,9 @@ class FragmentLogin : Fragment() {
 
         binding.registrarse.setOnClickListener{
             Toast.makeText(activity, "boton registrarse apretado", Toast.LENGTH_SHORT).show()
+            println("Boton registrarse apretado")
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, FragmentRegistro())?.commit()
         }
 
         binding.olvidastePass.setOnClickListener{

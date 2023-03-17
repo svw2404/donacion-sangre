@@ -22,15 +22,12 @@
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/email"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
-
                 <TextView
                     android:id="@+id/nombreLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-
                     android:text="Nombres"
                     android:textColor="@color/black"
                     android:textSize="14sp"
@@ -45,8 +42,8 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editTextTextPersonName2"
-                    android:layout_width="363dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:inputType="textPersonName"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -58,9 +55,10 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/nombres"
-                        android:layout_width="match_parent"
-                        android:layout_margin="5dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="360dp"
+                        android:layout_height="55dp"
+                        android:layout_margin="4dp"
+                        android:textSize="18sp"
                         android:backgroundTint="@color/white" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -83,8 +81,8 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editTextTextPersonName3"
-                    android:layout_width="363dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:ems="10"
                     android:inputType="textPersonName"
                     android:text="Name"
@@ -97,9 +95,10 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/apellidos"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_margin="5dp"
+                        android:layout_width="360dp"
+                        android:layout_height="55dp"
+                        android:layout_margin="4dp"
+                        android:textSize="18sp"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -121,8 +120,8 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editTextTextPersonName4"
-                    android:layout_width="363dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:ems="10"
                     android:inputType="textPersonName"
                     android:text="Name"
@@ -135,9 +134,10 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/cedula"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_margin="5dp"
+                        android:layout_width="360dp"
+                        android:layout_height="55dp"
+                        android:layout_margin="4dp"
+                        android:textSize="18sp"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -162,6 +162,7 @@
                     android:layout_width="363dp"
                     android:layout_height="48dp"
                     android:ems="10"
+                    android:textSize="18sp"
                     android:inputType="textPersonName"
                     android:text="Name"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -209,7 +210,12 @@
                         android:id="@+id/fechaDeNacimiento"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:backgroundTint="@color/white" />
+                        android:backgroundTint="@color/white"
+                        android:gravity="center|left"
+                        android:textSize="18sp"
+                        android:textColor="@color/black"
+                        android:paddingLeft="10dp"
+                         />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!--                <EditText-->
@@ -241,8 +247,8 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editTextTextPersonName7"
-                    android:layout_width="363dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:ems="10"
                     android:inputType="textPersonName"
                     android:text="Name"
@@ -255,9 +261,10 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/email2"
-                        android:layout_margin="5dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_width="360dp"
+                        android:layout_height="55dp"
+                        android:layout_margin="4dp"
+                        android:textSize="18sp"
                         android:backgroundTint="@color/white" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -295,8 +302,8 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editTextTextPersonName9"
-                    android:layout_width="363dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:ems="10"
                     android:inputType="textPersonName"
                     android:text="Name"
@@ -310,33 +317,34 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/password2"
-                        android:layout_margin="5dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_width="360dp"
+                        android:layout_height="55dp"
+                        android:layout_margin="4dp"
+                        android:textSize="18sp"
                         android:backgroundTint="@color/white"
                         android:inputType="textPassword" />
-
-
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/contraseña"
-                    android:layout_width="363dp"
-                    android:layout_height="48dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginBottom="100dp"
+                    android:background="@drawable/border_text_input"
+                    android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/confirmPassword2Label"
                     app:layout_constraintVertical_bias="0.0"
-                    app:passwordToggleEnabled="true"
-                    android:background="@drawable/border_text_input">
+                    app:passwordToggleEnabled="true">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/confirmPassword2"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_margin="5dp"
+                        android:layout_width="360dp"
+                        android:layout_height="55dp"
+                        android:layout_margin="4dp"
+                        android:textSize="18sp"
                         android:backgroundTint="@color/white"
                         android:inputType="textPassword" />
                 </com.google.android.material.textfield.TextInputLayout>

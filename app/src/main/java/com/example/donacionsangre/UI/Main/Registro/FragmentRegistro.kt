@@ -37,9 +37,9 @@ class FragmentRegistro : Fragment() {
             val month = myCalendar.get(Calendar.MONTH)
             val day = myCalendar.get(Calendar.DAY_OF_MONTH)
             DatePickerDialog(
-                context,
+                context, R.style.DatePickerTheme,
                 DatePickerDialog.OnDateSetListener { view, year, month, day ->
-                    binding.fechaDeNacimiento.setText("$day/${month + 1}/$year")
+                    binding.fechaDeNacimiento.setText("$year-${month + 1}-$day")
 
                 },
                 year,
