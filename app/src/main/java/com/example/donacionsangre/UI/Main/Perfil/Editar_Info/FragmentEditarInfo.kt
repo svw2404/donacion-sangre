@@ -12,14 +12,17 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentEditarInfoBinding
-import com.example.donacionsangre.databinding.FragmentPerfilBinding
+
 import kotlinx.coroutines.newSingleThreadContext
 import java.util.*
+import kotlin.collections.HashMap
 
 class FragmentEditarInfo : Fragment() {
-
+    var prefRepository: PrefRepository? = null
 
 
     private lateinit var binding: FragmentEditarInfoBinding
@@ -39,19 +42,23 @@ class FragmentEditarInfo : Fragment() {
     val regex_celular = Regex("09([6-9])([0-9]{7})")
     val regex_email = Regex("(.*)@([A-z]*)[.]([A-z]{1,4}|([A-z]{1,4}).([A-z]{1,4}))")
     val regex_ruc = Regex("(([1-9])[0-9]*)-([0-9])")
-    val regex_nombre = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
-    val regex_apellido = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
+    val regex_nombre = Regex("([A-z]{1,})|([A-z]{1,})([ ]([A-z]{1,})){1,}")
+    val regex_apellido = Regex("([A-z]{1,})|([A-z]{1,})([ ]([A-z]{1,})){1,}")
     var days = 0
     private lateinit var viewModel: FragmentEditarInfoViewModel
+    private lateinit var fc: FragmentCertificado
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
+    
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentEditarInfoBinding.inflate(inflater, container, false)
 
         name = binding.name
@@ -185,9 +192,11 @@ class FragmentEditarInfo : Fragment() {
                     Toast.LENGTH_SHORT
                 ).show()
 
-                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
+
+
+                val info = Editar(name.text.toString(), surname.text.toString(), hashSexo.entries.find { it.value == sex?.getSelectedItem() }?.key.toString(),
                     date.text.toString(), email.text.toString())
-                viewModel.putInfos(info)
+                viewModel.putInfos(info, prefRepository?.getToken().toString())
 //                apiService.putInfos(info) {
 //                    if (it.nombre != null) {
 //                        it.nombre = name.toString()
@@ -203,6 +212,10 @@ class FragmentEditarInfo : Fragment() {
         return binding.root
     }
 
+    /*fun getUser(): Editar{
+        return Editar(name.text.toString(), surname.text.toString(), hashSexo.get(sex?.getSelectedItem()).toString(),
+            date.text.toString(), email.text.toString())
+    }*/
     override fun onAttach(context: Context) {
         super.onAttach(context)
         this.context2 = context

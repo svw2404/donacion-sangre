@@ -2,26 +2,39 @@ package com.example.donacionsangre
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuInflater
 import android.view.MenuItem
-import android.widget.ArrayAdapter
-import android.widget.Spinner
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
+import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
+import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
+import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
-import com.example.donacionsangre.UI.Main.Solicitud.FragmentNuevaSolicitud
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
+
+//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
+import com.example.donacionsangre.config.PrefRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
+@Suppress("DEPRECATION")
 class MainActivity : AppCompatActivity() {
+    var prefRepository: PrefRepository? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        prefRepository = this.let { PrefRepository(it) }
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
-                .replace(R.id.container, FragmentNuevaSolicitud.newInstance())
+                .replace(R.id.container, FragmentMapa.newInstance())
                 .commitNow()
+            val actionBar = supportActionBar
+            actionBar!!.title = "Mapa"
         }
+
         val navListener =
             BottomNavigationView.OnNavigationItemSelectedListener { item: MenuItem ->
 
@@ -29,21 +42,64 @@ class MainActivity : AppCompatActivity() {
                 val itemId = item.itemId
                 if (itemId == R.id.Mapa) {
                     selectedFragment = FragmentMapa()
+                    val actionBar = supportActionBar
+                    actionBar!!.title = "Mapa"
                 } else if (itemId == R.id.Solicitud) {
                     selectedFragment = FragmentSolicitud()
+                    val actionBar = supportActionBar
+                    actionBar!!.title = "Solicitudes"
                 } else if (itemId == R.id.Certificado) {
-                    selectedFragment = FragmentCertificado()
+
+                    if (!(prefRepository?.getToken().toString().isEmpty())){
+                        selectedFragment = FragmentCertificado()
+                    }
+                    else{
+                        selectedFragment = FragmentLogin()
+                    }
+
+                    supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
-                    selectedFragment = FragmentPerfil()
+                     if (!(prefRepository?.getToken().toString().isEmpty())){
+                         selectedFragment = FragmentPerfil()
+
+                         supportActionBar?.setCustomView(R.layout.action_bar);
+                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                         supportActionBar?.title = "Donacion Sangre Paraguay"
+                         //supportActionBar?.
+                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                         //selectedFragment = FragmentLogin()
+
+                     }
+                     else{
+                         selectedFragment = FragmentLogin()
+                     }
+
+                    val actionBar = supportActionBar
+                    actionBar!!.title = "Perfil"
                 }
                 if (selectedFragment != null) {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.container, selectedFragment).commit()
+                    supportFragmentManager.beginTransaction().replace(R.id.container, selectedFragment).commit()
                 }
                 true
             }
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_navigation)
         bottomNav.setOnNavigationItemSelectedListener(navListener)
+    }
 
+    fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.mapa, menu)
+    }
+    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
+        R.id.btnrecomendaciones -> {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.container, Recomendaciones.newInstance())
+                .commitNow()
+            true
+        }
+        else -> {
+            // If we got here, the user's action was not recognized.
+            // Invoke the superclass to handle it.
+            super.onOptionsItemSelected(item)
+        }
     }
 }

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".UI.Main.Perfil.FragmentCambiarContra"
+    tools:context=".UI.Main.Perfil.Contrasena.FragmentCambiarContra"
     android:background="#E9EDED">
 
     <com.google.android.material.textfield.TextInputLayout
@@ -12,6 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
+        android:layout_marginBottom="400dp"
         android:hint="Ingrese su contraseña actual..."
         app:passwordToggleEnabled="true"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -22,6 +23,7 @@
         app:layout_constraintVertical_bias="0.123">
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/txtInputCambiarContra"
             android:layout_width="360dp"
             android:layout_height="55dp"
             android:background="@drawable/border_text_input"
@@ -35,8 +37,8 @@
         android:id="@+id/textInputLayout4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="310dp"
-        android:hint="Ingrese su nueva contraseña aqui"
+        android:layout_marginBottom="415dp"
+        android:hint="Ingrese su nueva contraseña..."
         app:passwordToggleEnabled="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -44,11 +46,12 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/txtInputNuevaContra"
             android:layout_width="360dp"
             android:layout_height="55dp"
-            android:inputType="textPassword"
+            android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
-            android:background="@drawable/border_text_input"/>
+            android:inputType="textPassword" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -58,8 +61,8 @@
         android:id="@+id/textInputLayout3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="130dp"
-        android:hint="Escriba nuevamente su contraseña aqui"
+        android:layout_marginBottom="247dp"
+        android:hint="Ingrese nuevamente su contraseña..."
         app:passwordToggleEnabled="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -67,11 +70,12 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/txtInputConfirContra"
             android:layout_width="360dp"
             android:layout_height="55dp"
-            android:inputType="textPassword"
+            android:background="@drawable/border_text_input"
             android:backgroundTint="@color/white"
-            android:background="@drawable/border_text_input"/>
+            android:inputType="textPassword" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -81,10 +85,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
+        android:layout_marginBottom="600dp"
         android:layout_marginRight="180dp"
         android:text="Contraseña"
         android:textColor="#3A3838"
-        android:textSize="20dp"
+        android:textSize="17dp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.107"
@@ -93,13 +99,15 @@
         app:layout_constraintVertical_bias="0.084" />
 
     <TextView
-        android:id="@+id/textView2"
+        android:id="@+id/textNombre"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Nueva contraseña"
         android:textColor="#3A3838"
-        android:textSize="20dp"
+        android:textStyle="bold"
+        android:textSize="17dp"
         android:layout_marginRight="125dp"
+        android:layout_marginBottom="248dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.129"
@@ -113,8 +121,10 @@
         android:layout_height="wrap_content"
         android:text="Confirmar contraseña"
         android:textColor="#3A3838"
-        android:textSize="20dp"
+        android:textStyle="bold"
+        android:textSize="17dp"
         android:layout_marginRight="95dp"
+        android:layout_marginBottom="179dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.141"
@@ -123,18 +133,18 @@
         app:layout_constraintVertical_bias="0.353" />
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/buttonCambiar"
         android:layout_width="360dp"
         android:layout_height="55dp"
         android:background="@drawable/border_text_input"
-        android:backgroundTint="@color/rojo"
         android:text="Cambiar"
         android:textAllCaps="false"
-        android:textSize="20dp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.489"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.52" />
+        app:layout_constraintVertical_bias="0.429" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

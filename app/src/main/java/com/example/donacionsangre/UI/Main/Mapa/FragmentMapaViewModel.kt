@@ -17,7 +17,7 @@ class FragmentMapaViewModel :ViewModel(){
 
     val _locales = MutableLiveData<ArrayList<Locales>>()
     val locales: LiveData<ArrayList<Locales>>
-        get() = _locales
+    get() = _locales
 
     fun getLocales() {
         val response = Api.retrofitService.getLocales()

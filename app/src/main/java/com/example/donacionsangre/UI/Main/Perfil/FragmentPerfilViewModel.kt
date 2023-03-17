@@ -18,8 +18,8 @@ class FragmentPerfilViewModel: ViewModel() {
     val info = MutableLiveData<Info>()
 
 
-    fun getInfo() {
-        val response = Api.retrofitService.getInfoUsuario("Bearer 214|FRRv0VSo0DuJytqzUjfmYsGpa4VtwMtsQZVYpfwK")
+    fun getInfo(token: String) {
+        val response = Api.retrofitService.getInfoUsuario("Bearer "+ token)
 
         response.enqueue(object: Callback<Info> {
 
