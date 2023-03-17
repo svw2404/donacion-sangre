@@ -12,7 +12,10 @@ import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
+
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.example.donacionsangre.config.PrefRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -37,7 +40,6 @@ class MainActivity : AppCompatActivity() {
 
                 var selectedFragment: Fragment? = null
                 val itemId = item.itemId
-                println("TOKENNNNNNNNNNNN:     " + prefRepository?.getToken())
                 if (itemId == R.id.Mapa) {
                     selectedFragment = FragmentMapa()
                     val actionBar = supportActionBar
@@ -59,6 +61,14 @@ class MainActivity : AppCompatActivity() {
                 } else if (itemId == R.id.Perfil) {
                      if (!(prefRepository?.getToken().toString().isEmpty())){
                          selectedFragment = FragmentPerfil()
+
+                         supportActionBar?.setCustomView(R.layout.action_bar);
+                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                         supportActionBar?.title = "Donacion Sangre Paraguay"
+                         //supportActionBar?.
+                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                         //selectedFragment = FragmentLogin()
+
                      }
                      else{
                          selectedFragment = FragmentLogin()
