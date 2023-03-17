@@ -58,22 +58,31 @@ class FragmentNuevaSolicitud : Fragment() {
 
 //
         binding.ingresar.setOnClickListener {
-            if (binding.editNombre.toString().isEmpty() || binding.editCedula.toString()
-                    .isEmpty() || binding.editSangre.toString()
-                    .isEmpty() || binding.editEstablecimiento.toString()
-                    .isEmpty() || binding.editVolumen.toString()
-                    .isEmpty() || binding.editFechaLimite.toString()
-                    .isEmpty() || binding.editTelefono.toString().isEmpty()
-            )else{
+            if (binding.editNombre.text.toString().isEmpty() || binding.editCedula.text.toString()
+                    .isEmpty() || binding.editEstablecimiento.selectedItem.toString()
+                    .isEmpty() || binding.editVolumen.text.toString()
+                    .isEmpty() || binding.editFechaLimite.text.toString()
+                    .isEmpty() || binding.editTelefono.text.toString().isEmpty()
+
+            ){
+                Toast.makeText(context, "Campos sin rellenar", Toast.LENGTH_LONG).show()
+
+            }else{
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container,FragmentSolicitud())
                     ?.addToBackStack(null)
                     ?.commit();
-
             }
-                println("asdfadf")
-                Toast.makeText(context, "Campos sin rellenar", Toast.LENGTH_LONG).show()
+
         }
+
+//        else{
+//            activity?.supportFragmentManager?.beginTransaction()
+//                ?.replace(R.id.container,FragmentSolicitud())
+//                ?.addToBackStack(null)
+//                ?.commit();
+//
+//        }
 
 
 
