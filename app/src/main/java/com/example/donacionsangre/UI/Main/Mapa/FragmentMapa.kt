@@ -4,6 +4,7 @@ package com.example.donacionsangre.UI.Main.Mapa
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.RelativeLayout
@@ -11,6 +12,9 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
+import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.databinding.FragmentMapaBinding
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -20,7 +24,9 @@ import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class FragmentMapa : Fragment(), OnMapReadyCallback {
     private lateinit var viewModel: FragmentMapaViewModel
@@ -28,6 +34,7 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
     private lateinit var map: GoogleMap
     private var MapView : MapView? = null
     private var zoomMap:Float ?=null
+    private var markerList = ArrayList<Marker>()
     companion object {
         fun newInstance() = FragmentMapa()
     }
@@ -64,6 +71,7 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
         })
         viewModel.getLocales()
     }
+
     override fun onMapReady(googleMap: GoogleMap) {
         googleMap.let {
             map = it
@@ -99,12 +107,20 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
         }
     }
     private fun createMarker() {
-
-
         viewModel.locales.value?.forEach {local ->
-            val marker = LatLng(local.latitud.toDouble(), local.longitud.toDouble())
-            map.addMarker(MarkerOptions().position(marker).icon(BitmapDescriptorFactory.fromResource(R.drawable.hospital)))
+            val latLng = LatLng(local.latitud.toDouble(), local.longitud.toDouble())
+            val marker = map.addMarker(MarkerOptions().position(latLng).icon(BitmapDescriptorFactory.fromResource(R.drawable.hospital)))
+            if (marker != null) {
+                marker.title = local.local_donacion
+                markerList.add(marker)
+            }
         }
+        map.setOnMarkerClickListener { marker ->
+            println(marker.title)
+            marker.showInfoWindow()
+            true
+        }
+
 
 //        map.animateCamera(
 //            CameraUpdateFactory.newLatLngZoom(cantaro, 14f),
@@ -117,4 +133,35 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
 //            null
 //        )
     }
+
+    /*
+    val markerLamda = fun(marker: String) {
+        _binding.linearInfoMarker.visibility = View.VISIBLE
+        _binding.linearInfoMarker.startAnimation(
+            _binding.linearInfoMarker.animationCreate(
+                R.anim.slide_up
+            )
+        )
+        val cityObject = listCitys.find { it.description == marker }
+        if (cityObject != null){
+            _binding.tvCiudad.text = cityObject.description
+            cityObject.quality.index.let {
+                this.textsAQI(
+                    _binding.tvDescripcion,
+                    _binding.iconInfo,
+                    _binding.tvQquality,
+                    it
+                )
+            }
+            GoogleMap.animateCamera(
+                CameraUpdateFactory.newLatLngZoom(
+                    LatLng(
+                        cityObject.latitude,
+                        cityObject.longitude
+                    ), zoomMap ?: 13f
+                )
+            )
+        }
+        markerList.find { it.title  == marker }?.showInfoWindow()
+     */
 }
