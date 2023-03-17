@@ -48,6 +48,7 @@ class FragmentPerfil : Fragment() {
                 ?.addToBackStack(null)
                 ?.commit();
                 prefRepository?.setToken("")
+                prefRepository?.setID("")
         }
 
         binding.buttonEditar.setOnClickListener { view ->
