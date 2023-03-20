@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Registro.model.Registro
@@ -96,10 +97,10 @@ class FragmentRegistro : Fragment() {
                 binding.cedula.text.toString()
             )
             viewModel.enviarRegistro(registro)
-            if(success){
+            /*if(success){
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container, FragmentPerfil())?.commitNow()
-            }
+            }*/
         }
 
         return binding.root
@@ -137,6 +138,14 @@ class FragmentRegistro : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentRegistroViewModel::class.java)
+        viewModel.status.observe(viewLifecycleOwner, Observer {
+            if(viewModel.status.equals("true")){
+                activity?.supportFragmentManager?.beginTransaction()
+                    ?.replace(R.id.container, FragmentPerfil())?.commitNow()
+            } else {
+                Toast.makeText(activity, "Cedula o email existente", Toast.LENGTH_SHORT).show()
+            }
+        })
     }
 
     override fun onAttach(context: Context) {
