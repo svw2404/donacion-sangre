@@ -7,10 +7,11 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
-import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
 import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
+//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 
@@ -18,7 +19,7 @@ import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
 import com.example.donacionsangre.config.PrefRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-@Suppress("DEPRECATION")
+
 class MainActivity : AppCompatActivity() {
     var prefRepository: PrefRepository? = null
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,6 +73,9 @@ class MainActivity : AppCompatActivity() {
                          selectedFragment = FragmentLogin()
                      }
 
+                    val actionBar = supportActionBar
+                    actionBar!!.title = "Perfil"
+                    selectedFragment = FragmentPerfil()
                     val actionBar = supportActionBar
                     actionBar!!.title = "Perfil"
                 }
