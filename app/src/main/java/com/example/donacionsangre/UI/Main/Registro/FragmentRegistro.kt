@@ -59,10 +59,10 @@ class FragmentRegistro : Fragment() {
                 binding.fechaDeNacimiento.text.toString().isEmpty() ||
                 binding.email2.text.toString().isEmpty() ||
                 binding.password2.text.toString().isEmpty() ||
-                binding.confirmPassword2.text.toString().isEmpty()){
+                binding.confirmPassword2.text.toString().isEmpty()) {
                 msg = "Favor completar campos requeridos"
-                    Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
-                }
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+            }
             else{
                 success = true
             }
