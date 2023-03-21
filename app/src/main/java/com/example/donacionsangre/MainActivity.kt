@@ -8,20 +8,24 @@ import android.view.MenuItem
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
-import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+
+//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitud
+import com.example.donacionsangre.config.PrefRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 
 class MainActivity : AppCompatActivity() {
-
+    var prefRepository: PrefRepository? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        prefRepository = this.let { PrefRepository(it) }
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.container, FragmentMapa.newInstance())
@@ -44,9 +48,33 @@ class MainActivity : AppCompatActivity() {
                     val actionBar = supportActionBar
                     actionBar!!.title = "Solicitudes"
                 } else if (itemId == R.id.Certificado) {
-                    selectedFragment = FragmentCertificado()
+
+                    if (!(prefRepository?.getToken().toString().isEmpty())){
+                        selectedFragment = FragmentCertificado()
+                    }
+                    else{
+                        selectedFragment = FragmentLogin()
+                    }
+
                     supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
+                     if (!(prefRepository?.getToken().toString().isEmpty())){
+                         selectedFragment = FragmentPerfil()
+
+                         supportActionBar?.setCustomView(R.layout.action_bar);
+                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                         supportActionBar?.title = "Donacion Sangre Paraguay"
+                         //supportActionBar?.
+                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
+                         //selectedFragment = FragmentLogin()
+
+                     }
+                     else{
+                         selectedFragment = FragmentLogin()
+                     }
+
+                    val actionBar = supportActionBar
+                    actionBar!!.title = "Perfil"
                     selectedFragment = FragmentPerfil()
                     val actionBar = supportActionBar
                     actionBar!!.title = "Perfil"

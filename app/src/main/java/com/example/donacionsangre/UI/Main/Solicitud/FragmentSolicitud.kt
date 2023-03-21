@@ -1,42 +1,55 @@
 package com.example.donacionsangre.UI.Main.Solicitud
 
-import android.content.Intent
 import android.os.Bundle
+import android.text.Layout
+import android.view.*
+import android.widget.ImageView
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageButton
-import androidx.core.view.isVisible
+import android.widget.Toast
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
 import com.example.donacionsangre.adapter.AdapterSolicitudes
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentSolicitudBinding
 
 
 class FragmentSolicitud : Fragment() {
     private lateinit var viewModel: FragmentSolicitudViewModel
     private lateinit var binding : FragmentSolicitudBinding
+    lateinit var imgNoCheck: ImageView
 
+
+    var prefRepository: PrefRepository? = null
     private var contador = 1
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+
+        setHasOptionsMenu(true)
+        prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentSolicitudBinding.inflate(inflater,container,false)
-//        var botonBasureroGris = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_gris)
-//        var botonBasureroRosado = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_rosado)
+        imgNoCheck = binding.imgNoCheck
+
+        var botonBasureroGris = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_gris)
+        var botonBasureroRosado = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_rosado)
         binding.imgNoCheck.setOnClickListener() {
-            if (contador % 2 != 0) {
-                contador++
-                binding.imgNoCheck.visibility = View.GONE
-                binding.imgCheck.visibility = View.VISIBLE
-                viewModel.getFiltrar()
-//
-//                botonBasureroGris.visibility=View.GONE
-//                botonBasureroRosado.visibility=View.VISIBLE
+            if (!(prefRepository?.getToken().toString().isEmpty())) {
+                if (contador % 2 != 0) {
+                    contador++
+                    binding.imgNoCheck.visibility = View.GONE
+                    binding.imgCheck.visibility = View.VISIBLE
+                    viewModel.getFiltrar(prefRepository?.getToken().toString())
+                }
+            } else {
+            Toast.makeText(
+                context,
+                "No has iniciado sesion",
+                Toast.LENGTH_SHORT
+            ).show()
             }
         }
         binding.imgCheck.setOnClickListener() {
@@ -45,10 +58,9 @@ class FragmentSolicitud : Fragment() {
                 binding.imgNoCheck.visibility = View.VISIBLE
                 binding.imgCheck.visibility = View.GONE
                 viewModel.getSolicitudes()
-//                botonBasureroRosado.visibility=View.GONE
-//                botonBasureroGris.visibility=View.VISIBLE
             }
         }
+
         return binding.root
     }
 
@@ -58,9 +70,19 @@ class FragmentSolicitud : Fragment() {
         viewModel.solicitudes.observe(viewLifecycleOwner, Observer { it ->
             val recyclerView =binding.rvSolicitudes.findViewById<RecyclerView>(R.id.rvSolicitudes)
             val myDataset = viewModel.solicitudes.value
-            recyclerView.adapter = AdapterSolicitudes(this, myDataset)
+            recyclerView.adapter = AdapterSolicitudes(this, myDataset, viewModel)
             recyclerView.setHasFixedSize(true)
         })
         viewModel.getSolicitudes()
     }
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.menu_mas, menu)
+    }
+    /*override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        var fr = getFragmentManager()?.beginTransaction()
+        fr?.replace(R.id.container, FragmentNuevaSolicitud())
+        fr?.commit()
+        return true
+    }*/
+
 }

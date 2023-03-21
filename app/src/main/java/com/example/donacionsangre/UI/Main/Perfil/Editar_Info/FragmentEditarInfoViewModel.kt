@@ -16,8 +16,8 @@ class FragmentEditarInfoViewModel: ViewModel() {
     
     val datos_info = MutableLiveData<Editar>()
 
-    fun putInfos(user: Editar) {
-        val response = Api.retrofitService.putInfo("Bearer 214|FRRv0VSo0DuJytqzUjfmYsGpa4VtwMtsQZVYpfwK", user)
+    fun putInfos(user: Editar, token: String) {
+        val response = Api.retrofitService.putInfo("Bearer " + token, user)
         response.enqueue(object: Callback<EditarResponse> {
 
             override fun onResponse(

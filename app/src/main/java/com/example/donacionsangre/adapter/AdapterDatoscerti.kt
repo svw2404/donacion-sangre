@@ -1,30 +1,25 @@
 package com.example.donacionsangre.adapter
 
-import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.donacionsangre.Afirmacion
-import com.example.donacionsangre.ItemsCertificado
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
-import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
+import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.Model.Certificados
 
 class AdapterDatoscerti(
     private val context: FragmentCertificado,
-    private val dataset2: List<ItemsCertificado>
+    private val dataset2: ArrayList<Certificados>?,
     ): RecyclerView.Adapter<AdapterDatoscerti.ItemViewHolder>() {
         class ItemViewHolder(private val view: View) : RecyclerView.ViewHolder(view) {
-            val textView1: TextView = view.findViewById(R.id.textestablecimiento)
-            val textView2: TextView = view.findViewById(R.id.textapellido)
-            val textView3: TextView = view.findViewById(R.id.textnombre)
-            val textView4: TextView = view.findViewById(R.id.textsexo)
-            val textView5: TextView = view.findViewById(R.id.textnroci)
-            val textView6: TextView = view.findViewById(R.id.textfechadon)
+            val textViewestablecimiento: TextView = view.findViewById(R.id.textestablecimiento)
+            val textViewapellido: TextView = view.findViewById(R.id.textapellido)
+            val textViewnombre: TextView = view.findViewById(R.id.textnombre)
+            val textViewsexo: TextView = view.findViewById(R.id.textsexo)
+            val textViewnroci: TextView = view.findViewById(R.id.textnroci)
+            val textViewfechadon: TextView = view.findViewById(R.id.textfechadon)
         }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {
         val adapterLayout = LayoutInflater.from(parent.context)
@@ -32,16 +27,25 @@ class AdapterDatoscerti(
         return ItemViewHolder(adapterLayout)
     }
     override fun getItemCount(): Int {
-        return dataset2.size
+        return dataset2?.size?:0
     }
+    val hasmaplocales: HashMap <Int, String> = hashMapOf(1 to "El Cantaro",
+    2 to "FCA - CAMPUS UNP", 3 to "EL CANTARO",
+    4 to "Surubi-i, Mariano", 5 to "SODEP",
+    6 to "ROSHKA")
     override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
-        val item = dataset2[position]
-        holder.textView1.text =  (item.establecimiento)
-        holder.textView2.text =  (item.apellido)
-        holder.textView3.text =  (item.nombre)
-        holder.textView4.text =  (item.sexo)
-        holder.textView5.text =  (item.nroci.toString())
-        holder.textView6.text =  (item.fechadon)
+
+        val item = dataset2?.get(position)
+        if (item!=null){
+                hasmaplocales.get(item.local_donacion)?.let { holder.textViewestablecimiento.text =
+                    it }
+                holder.textViewnombre.text =  ""
+                holder.textViewapellido.text =  ""
+                holder.textViewsexo.text =  ""
+                holder.textViewnroci.text =  ""
+                holder.textViewfechadon.text =  item.fecha
+        }
+//
     }
 }
 

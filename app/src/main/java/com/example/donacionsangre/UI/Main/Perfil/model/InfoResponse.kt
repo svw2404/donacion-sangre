@@ -11,7 +11,9 @@ data class Info(
     @SerializedName("fecha_nacimiento") var fecha_nacimiento: String,
     @SerializedName("email") var correo: String,
     @SerializedName("nro_cedula") var nro_cedula: String,
-    @SerializedName("ult_vez_donado") var ult_vez_donado: String
+    @SerializedName("ult_vez_donado") var ult_vez_donado: String,
+    @SerializedName("id") var id: Int,
+
 
 ): Serializable
 

@@ -41,12 +41,18 @@ class PrefRepository(val context: Context) {
 
     private fun String.getBoolean() = pref.getBoolean(this, false)
 
-
-    fun setToken(msg: String) {
-        TOKEN.put(msg)
+    fun setToken(msg: String?) {
+        msg?.let { TOKEN.put(it) }
     }
 
-    fun getShareMsg() = TOKEN.getString()
+    fun getToken() = TOKEN.getString()
+
+    fun setID(msg: String?) {
+        msg?.let { ID.put(it)}
+    }
+
+    fun getID() = ID.getString()
+
 
 
     fun clearData() {

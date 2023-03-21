@@ -39,8 +39,29 @@ class FragmentSolicitudViewModel: ViewModel() {
 
         })
     }
-    fun getFiltrar() {
-        val response = Api.retrofitService.getFiltrar("Bearer 218|KHMwMB1d1LGNTqLIUHb4UtBLs0FgNuSLnKU3BqLA")
+    fun getFiltrar(token: String) {
+        val response = Api.retrofitService.getFiltrar("Bearer "+ token)
+        response.enqueue(object: Callback<SolicitudesResponse>{
+
+            override fun onResponse(
+                call: Call<SolicitudesResponse>,
+                response: Response<SolicitudesResponse>
+            ) {
+                if(response.body()?.data != null) {
+                    _solicitudes.value?.clear()
+
+                    _solicitudes.value = response.body()?.data
+                }
+            }
+            override fun onFailure(call: Call<SolicitudesResponse>, t: Throwable) {
+                println(t)
+            }
+
+        })
+    }
+
+    fun eliminarSolicitud(token:String, id: Int){
+        val response = Api.retrofitService.eliminarSolicitud(id, "Bearer "+ token)
         response.enqueue(object: Callback<SolicitudesResponse>{
 
             override fun onResponse(
@@ -57,6 +78,8 @@ class FragmentSolicitudViewModel: ViewModel() {
             }
 
         })
-    }
 
+
+
+    }
 }

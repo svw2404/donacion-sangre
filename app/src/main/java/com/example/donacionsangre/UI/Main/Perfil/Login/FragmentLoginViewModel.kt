@@ -27,21 +27,12 @@ class FragmentLoginViewModel : ViewModel() {
                 val login_objeto = LoginResponse(response.body()?.token.toString(),response.body()?.message.toString(),
                     response.body()?.user)
 
-                if(response.body()?.token != null){
                     //logins.value = response.body()?.email
 //                    println("EmailEmail enviado: ${response.body()?.token}, Pass enviada: ${response.body()?.password}")
                     println("token: ${response.body()?.token}")
                     println("mensaje: ${response.body()?.message}")
                     println("User: ${response.body()?.user}")
                     logins.value = login_objeto
-                    // guardar token en SharedPreferences
-//                    prefRepository.setToken(response.body()?.token)
-
-//wherever u want to get token
-                    //String token = sharedpreferences.getString("token", "")
-                }else{
-                    println("Response is null")
-                }
             }
 
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {

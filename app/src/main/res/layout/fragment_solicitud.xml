@@ -63,11 +63,14 @@
             app:layout_constraintVertical_bias="0.654"
             app:srcCompat="@drawable/check_box_48px"></ImageView>
 
+
+
         <LinearLayout
             android:id="@+id/linearLayout"
             android:layout_width="375dp"
             android:layout_height="560dp"
             android:gravity="center"
+            android:background="@color/rojo"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -80,9 +83,45 @@
                 android:layout_width="350dp"
                 android:layout_height="490dp"
                 android:layout_gravity="center"
-                android:background="@drawable/border_recycler_view"
+                android:background="@color/rojo"
+
                 android:scrollbars="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="wrap_content"
+                android:id="@+id/nohay"
+
+                android:layout_height="wrap_content"
+                android:background="@color/rojo"
+                android:padding="20dip"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.602">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="300dp"
+                    android:layout_height="490dp"
+                    android:visibility="gone"
+                    android:background="@drawable/border_recycler_view"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="68dp"
+                        android:text="No tienes solicitudes"
+                        android:textSize="20sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
         </LinearLayout>
 
 

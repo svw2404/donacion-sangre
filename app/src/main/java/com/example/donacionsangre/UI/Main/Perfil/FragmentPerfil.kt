@@ -2,26 +2,26 @@ package com.example.donacionsangre.UI.Main.Perfil
 
 
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
-import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfilViewModel
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentTransaction
-import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificadoViewModel
 import com.example.donacionsangre.UI.Main.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
 
 
 class FragmentPerfil : Fragment() {
     private lateinit var viewModel: FragmentPerfilViewModel
     lateinit var binding: FragmentPerfilBinding
+    var prefRepository: PrefRepository? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -30,6 +30,7 @@ class FragmentPerfil : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentPerfilBinding.inflate(inflater, container, false)
         var cambiarContra = FragmentCambiarContra()
         var login = FragmentLogin()
@@ -48,6 +49,8 @@ class FragmentPerfil : Fragment() {
                 ?.replace(R.id.container, login)
                 ?.addToBackStack(null)
                 ?.commit();
+                prefRepository?.setToken("")
+                prefRepository?.setID("")
         }
 
         binding.buttonEditar.setOnClickListener { view ->
@@ -73,7 +76,7 @@ class FragmentPerfil : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentPerfilViewModel::class.java)
-        viewModel.getInfo()
+        viewModel.getInfo(prefRepository?.getToken().toString())
         viewModel.info.observe(viewLifecycleOwner, Observer {
 
             binding.textNombre.text =
@@ -81,6 +84,7 @@ class FragmentPerfil : Fragment() {
             binding.textNacimiento.text = viewModel.info.value?.fecha_nacimiento
             binding.textEmail.text = viewModel.info.value?.correo
             binding.textCedula.text = viewModel.info.value?.nro_cedula
+            val IDcreador: Int? = viewModel.info.value?.id
             if (viewModel.info.value?.ult_vez_donado !="null"){
                 binding.textUltDonacion.text = viewModel.info.value?.ult_vez_donado
             }
@@ -88,14 +92,18 @@ class FragmentPerfil : Fragment() {
 
             }
 
-            if (viewModel.info.value?.sexo =="M"){
+            if (viewModel.info.value?.sexo =="M" || viewModel.info.value?.sexo =="H"){
                 binding.textSexo.text = "Masculino"
             }
+
             else if (viewModel.info.value?.sexo =="F"){
                 binding.textSexo.text = "Femenino"
             }
 
+            if(viewModel.info.value?.id != null) {
+                prefRepository?.setID(viewModel.info.value?.id.toString())
 
+            }
 
         })
 

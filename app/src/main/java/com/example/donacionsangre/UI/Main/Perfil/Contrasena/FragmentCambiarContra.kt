@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentCambiarContraBinding
 import com.example.donacionsangre.network.Api
 import com.google.android.material.textfield.TextInputLayout
@@ -20,7 +21,7 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class FragmentCambiarContra : Fragment() {
-
+    var prefRepository: PrefRepository? = null
     private lateinit var viewModel: FragmentCambiarContraViewModel
     private lateinit var binding: FragmentCambiarContraBinding
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,7 +32,7 @@ class FragmentCambiarContra : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
+        prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentCambiarContraBinding.inflate(inflater, container, false)
 
 
@@ -42,7 +43,7 @@ class FragmentCambiarContra : Fragment() {
 
                 if (binding.txtInputConfirContra.text.toString() == binding.txtInputNuevaContra.text.toString()) {
                     //Toast.makeText(context, "Guardado correctamente", Toast.LENGTH_LONG).show()
-                    viewModel.cambiarP(Password(binding.txtInputCambiarContra.text.toString(),binding.txtInputNuevaContra.text.toString()))
+                    viewModel.cambiarP(Password(binding.txtInputCambiarContra.text.toString(),binding.txtInputNuevaContra.text.toString()),prefRepository?.getToken().toString())
 
                 }
                 else {
