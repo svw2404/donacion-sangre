@@ -139,7 +139,7 @@ class FragmentRegistro : Fragment() {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentRegistroViewModel::class.java)
         viewModel.status.observe(viewLifecycleOwner, Observer {
-            if(viewModel.status.equals("true")){
+            if(it.equals("true")){
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container, FragmentPerfil())?.commitNow()
             } else {
