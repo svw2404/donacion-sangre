@@ -5,8 +5,8 @@ import java.io.Serializable
 
 data class RegistroResponse(
     @SerializedName("token")val token: String,
-    @SerializedName("message")val message: String,
-    @SerializedName("user")val user: User
+    @SerializedName("status")val status: String,
+    @SerializedName("user")val user: User?
 ): Serializable
 data class User(
     @SerializedName("name")val name: String,

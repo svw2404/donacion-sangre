@@ -11,6 +11,8 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
+import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificadoViewModel
+import com.example.donacionsangre.UI.Main.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
@@ -74,7 +76,9 @@ class FragmentPerfil : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentPerfilViewModel::class.java)
-        viewModel.getInfo(prefRepository?.getToken().toString())
+        if (!(prefRepository?.getToken().equals("") || prefRepository?.getToken().equals("null"))){
+            viewModel.getInfo(prefRepository?.getToken().toString())
+        }
         viewModel.info.observe(viewLifecycleOwner, Observer {
 
             binding.textNombre.text =
