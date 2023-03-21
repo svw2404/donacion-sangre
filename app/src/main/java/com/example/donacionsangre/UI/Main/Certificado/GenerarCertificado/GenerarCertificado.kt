@@ -9,6 +9,7 @@ import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -29,6 +30,7 @@ class GenerarCertificado : Fragment() {
     private lateinit var camposlocales: Spinner
     private lateinit var botongenerar: Button
     val listaLocales= arrayListOf("")
+    val hashLocales: HashMap<Int, String> = hashMapOf()
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -41,22 +43,23 @@ class GenerarCertificado : Fragment() {
         txtfecha=binding.editTextDate.findViewById(R.id.editTextDate)
         dpfecha=binding.dpfecha.findViewById(R.id.dpfecha)
         camposlocales=binding.spgenerarcertis.findViewById(R.id.spgenerarcertis)
+        val myCalendar = Calendar1.getInstance()
+        val year = myCalendar.get(Calendar1.YEAR)
+        val month = myCalendar.get(Calendar1.MONTH)
+        val day = myCalendar.get(Calendar1.DAY_OF_MONTH)
         txtfecha.setOnClickListener {
-            val myCalendar = Calendar1.getInstance()
-            val year = myCalendar.get(Calendar1.YEAR)
-            val month = myCalendar.get(Calendar1.MONTH)
-            val day = myCalendar.get(Calendar1.DAY_OF_MONTH)
-            txtfecha.setText("$day/${month + 1}/$year")
+            txtfecha.setText("$year-${month + 1}-$day")
             DatePickerDialog(
                 context4,R.style.DatePickerTheme,
                 DatePickerDialog.OnDateSetListener { view, year, month, day ->
-                    txtfecha.setText("$day/${month + 1}/$year")
+                    txtfecha.setText("$year-${(month + 1)}-$day")
                 },
                 year,
                 month,
                 day
             ).show()
         }
+        //txtfecha.setText("${year.toString()}-${(month+1).toString().padStart(2,'0')}-${day.toString()}")
         botongenerar= binding.buttonEditar
         botongenerar.setOnClickListener{
             if(txtfecha.text.isEmpty()){
@@ -67,9 +70,15 @@ class GenerarCertificado : Fragment() {
             else {
                 binding.editTextDate.error=null
                 Toast.makeText(context4, "No puede crear otro certificado", Toast.LENGTH_SHORT).show()
+
+
+                viewModel.setCertificadoss(txtfecha.text.toString(),
+                    hashLocales.entries.find { it.value == camposlocales?.getSelectedItem() }?.key!!
+                )
             }
         }
         return binding.root
+
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -79,11 +88,14 @@ class GenerarCertificado : Fragment() {
         viewModel.locales.observe(viewLifecycleOwner, Observer { it ->
             // cargamos locales en array
             viewModel.locales.value?.forEachIndexed {index, element ->
-                listaLocales.add(element.local_donacion)
+                hashLocales.put(element.id, element.local_donacion)
+                listaLocales.add(hashLocales.get(element.id).toString())
             }
             var adaptadorLocales: ArrayAdapter<String> =
                 ArrayAdapter(context4, android.R.layout.simple_spinner_item, listaLocales)
             binding.spgenerarcertis?.adapter = adaptadorLocales
+
+            //viewModel.setCertificados(txtfecha.text.toString(), binding.spgenerarcertis?.id!!)
         })
     }
     override fun onAttach(context: Context) {
@@ -91,3 +103,8 @@ class GenerarCertificado : Fragment() {
         this.context4= context
     }
 }
+
+/*viewModel.locales.value?.forEachIndexed {index, element ->
+                hashLocales.put(index,element.local_donacion)
+                listaLocales.add(hashLocales.get(index).toString())
+            }*/

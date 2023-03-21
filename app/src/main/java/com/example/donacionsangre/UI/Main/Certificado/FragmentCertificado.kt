@@ -36,6 +36,7 @@ class FragmentCertificado : Fragment(){
         flechita=binding.flechita.findViewById(R.id.flechita)
         flechita.setOnClickListener{
             if(cont%2==0){
+
                 flechita.setImageResource(R.drawable.arrow2)
             } else{
                 flechita.setImageResource(R.drawable.arrow)

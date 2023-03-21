@@ -46,7 +46,7 @@ class PrefRepository(val context: Context) {
         TOKEN.put(msg)
     }
 
-    fun getShareMsg() = TOKEN.getString()
+    fun getToken() = TOKEN.getString()
 
 
     fun clearData() {
