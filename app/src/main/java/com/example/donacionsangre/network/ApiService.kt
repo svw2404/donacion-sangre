@@ -1,4 +1,6 @@
 package com.example.donacionsangre.network
+import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.Model.Certificados
+import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.Model.CertificadosResponse
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Password
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.Status
@@ -14,6 +16,7 @@ import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarRespons
 import com.example.donacionsangre.UI.Main.Perfil.model.Info
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
+import retrofit2.Callback
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
@@ -45,7 +48,7 @@ interface ApiService {
     @GET("locales")
     fun getLocales(): Call<LocalesResponse>
     @POST("certificados")
-    fun setCertificados(@Body certificado: Certificados):Callback<CertificadosResponse>
+    fun setCertificados(@Body certificado: Certificados): Callback<CertificadosResponse>
     @GET("certificados?desc=1")
     fun getCertificados(@Header("Authorization")authorization: String): Call<CertificadosResponse>
     @POST("login")

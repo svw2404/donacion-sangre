@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
                     actionBar!!.title = "Solicitudes"
                 } else if (itemId == R.id.Certificado) {
 
-                    if (!(prefRepository?.getToken().toString().isEmpty())) {
+                    if (!(prefRepository?.getToken().toString().isEmpty() || prefRepository?.getToken().toString().equals("null"))) {
                         selectedFragment = FragmentCertificado()
                     } else {
                         selectedFragment = FragmentLogin()

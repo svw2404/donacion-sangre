@@ -68,11 +68,6 @@ class FragmentRecuperarContra: Fragment() {
 
 
         }
-
-
-
-
-
         return binding.root
     }
 

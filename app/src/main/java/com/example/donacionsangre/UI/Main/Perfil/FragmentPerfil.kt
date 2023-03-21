@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificadoViewModel
-import com.example.donacionsangre.UI.Main.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
