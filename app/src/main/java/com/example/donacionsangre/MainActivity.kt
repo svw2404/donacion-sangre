@@ -48,7 +48,7 @@ class MainActivity : AppCompatActivity() {
                     actionBar!!.title = "Solicitudes"
                 } else if (itemId == R.id.Certificado) {
 
-                    if (!(prefRepository?.getToken().toString().isEmpty())){
+                    if (!(prefRepository?.getToken().toString().isEmpty()) || prefRepository?.getToken() != "null"){
                         selectedFragment = FragmentCertificado()
                     }
                     else{
@@ -57,7 +57,7 @@ class MainActivity : AppCompatActivity() {
 
                     supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
-                     if (!(prefRepository?.getToken().toString().isEmpty())){
+                     if (!(prefRepository?.getToken().toString().isEmpty()) || prefRepository?.getToken() != "null"){
                          selectedFragment = FragmentPerfil()
 
                          supportActionBar?.setCustomView(R.layout.action_bar);
