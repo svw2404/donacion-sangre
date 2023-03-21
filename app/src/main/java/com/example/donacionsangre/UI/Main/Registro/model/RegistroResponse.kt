@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class RegistroResponse(
-    @SerializedName("token")val token: String?,
+    @SerializedName("token")val token: String,
     @SerializedName("status")val status: String,
     @SerializedName("user")val user: User?
 ): Serializable

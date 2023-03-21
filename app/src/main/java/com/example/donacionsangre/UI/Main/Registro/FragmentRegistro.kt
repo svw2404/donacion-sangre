@@ -13,14 +13,16 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Registro.model.Registro
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentRegistroBinding
 import java.util.*
 import java.util.regex.Pattern
 
 class FragmentRegistro : Fragment() {
-
+    var prefRepository: PrefRepository? = null
     companion object {
         fun newInstance() = FragmentRegistro()
     }
@@ -31,8 +33,9 @@ class FragmentRegistro : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = FragmentRegistroBinding.inflate(inflater, container, false)
 
+        binding = FragmentRegistroBinding.inflate(inflater, container, false)
+        prefRepository = context?.let { PrefRepository(it) }
         binding.fechaDeNacimiento.setOnClickListener {
             val myCalendar = Calendar.getInstance()
             val year = myCalendar.get(Calendar.YEAR)
@@ -87,6 +90,10 @@ class FragmentRegistro : Fragment() {
             //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
             //var obj = Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
             //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+
+
+
+
             var registro = Registro(
                 binding.nombres.text.toString(),
                 binding.apellidos.text.toString(),
@@ -138,8 +145,10 @@ class FragmentRegistro : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentRegistroViewModel::class.java)
-        viewModel.status.observe(viewLifecycleOwner, Observer {
-            if(it.equals("true")){
+        viewModel.registroResponse.observe(viewLifecycleOwner, Observer {
+            if(it.status.equals("true")){
+                prefRepository?.setToken(viewModel.registroResponse.value?.token)
+                println("TOKENNNN:"+ viewModel.registroResponse.value?.token)
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container, FragmentPerfil())?.commitNow()
             } else {

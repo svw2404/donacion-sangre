@@ -76,7 +76,9 @@ class FragmentPerfil : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentPerfilViewModel::class.java)
-        viewModel.getInfo(prefRepository?.getToken().toString())
+        if (!(prefRepository?.getToken().equals("") || prefRepository?.getToken().equals("null"))){
+            viewModel.getInfo(prefRepository?.getToken().toString())
+        }
         viewModel.info.observe(viewLifecycleOwner, Observer {
 
             binding.textNombre.text =
