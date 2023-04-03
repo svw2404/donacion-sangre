@@ -1,8 +1,10 @@
 package com.example.donacionsangre.UI.Main.Login
 
+
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import android.os.Bundle
-import androidx.fragment.app.Fragment
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -36,8 +38,8 @@ class FragmentLogin : Fragment() {
         var msg: String
 
         binding.iniciarSesion.setOnClickListener{
-            if(validateEmail(binding.email.text.toString())){
-                var msg = "El email ingresado es: ${binding.email.text} y la password es: ${binding.contraseA.text}"
+            if(validateEmail(binding.email.editText?.text.toString())){
+                var msg = "El email ingresado es: ${binding.email.editText?.text.toString()} y la password es: ${binding.contraseA.editText?.text.toString()}"
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 println(msg)
             }else{

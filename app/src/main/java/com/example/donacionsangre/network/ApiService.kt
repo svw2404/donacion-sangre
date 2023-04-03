@@ -39,6 +39,9 @@ interface ApiService {
     @POST("editar-perfil/")
     fun putInfo(@Header("Authorization") authorization: String, @Body user: Editar): Call<EditarResponse>
 
+    @POST("")
+    fun postSolicitud(@Header("Authorization") authorization: String, @Body data:ArrayList<Solicitud>): Call<SolicitudesResponse>
+
 
     @GET("user/")
     fun getInfoUsuario(@Header("Authorization") authorization: String): Call<Info>

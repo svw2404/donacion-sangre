@@ -20,6 +20,7 @@ import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.config.PrefRepository
@@ -31,6 +32,7 @@ class FragmentNuevaSolicitud : Fragment() {
     lateinit var binding: FragmentNuevaSolicitudBinding
     lateinit var context3: Context
     val listaLocales = arrayListOf("")
+    val solicitud: ArrayList<Solicitud> = arrayListOf()
     val hashLocales: HashMap<Int, String> = hashMapOf()
     var editNombre = Regex("([A-z]{1,25})|([A-z]{1,25})([ ](A-z]{1,25}){1,6})")
     var editCedula = Regex("(([1-9])[0-9]*)")
@@ -63,34 +65,51 @@ class FragmentNuevaSolicitud : Fragment() {
 
 //
         binding.ingresar.setOnClickListener {
-            if (binding.editNombre.text.toString().isEmpty() || binding.editCedula.text.toString()
-                    .isEmpty() || binding.editEstablecimiento.selectedItem.toString()
-                    .isEmpty() || binding.editVolumen.text.toString()
-                    .isEmpty() || binding.editFechaLimite.text.toString()
-                    .isEmpty() || binding.editTelefono.text.toString().isEmpty()
+            if(!(binding.editNombre.text.toString().matches(editNombre) ||
+                binding.editCedula.text.toString().matches(editCedula) ||
+                binding.editEstablecimiento.selectedItem.toString().isEmpty() ||
+                        //.getSelectedItem()
+                binding.editVolumen.text.toString().matches(editVolumen) ||
+                binding.editFechaLimite.text.toString().isEmpty() ||
+                binding.editTelefono.text.toString().matches(editTelefono)
+            )){ Toast.makeText(context, "Error. Revisa tu info", Toast.LENGTH_LONG).show()
+                if (!(binding.editNombre.text.toString().matches(editNombre))){
+                    binding.editNombre.error="Obligatorio"
+                }
+                else if (!(binding.editCedula.text.toString().matches(editCedula))){
+                    binding.editCedula.error="Obligatorio"
+                }
+                else if (!(binding.editEstablecimiento.selectedItem.toString().isEmpty())){
+                    //binding.editEstablecimiento.text.error="Obligatorio"
+                }
+                else if (!(binding.editVolumen.text.toString().matches(editVolumen))){
+                    binding.editVolumen.error="Obligatorio"
+                }
+                else if (!(binding.editFechaLimite.text.toString().isEmpty())){
+                    binding.editFechaLimite.error="Obligatorio"
+                }
+                else if (!(binding.editTelefono.text.toString().matches(editTelefono))){
 
-            ){
-                Toast.makeText(context, "Campos sin rellenar", Toast.LENGTH_LONG).show()
+                }
+            }
 
-            }else{
+
+            else{
+
+                solicitud.add(Solicitud(binding.editNombre.text.toString(), binding.editNombre.text.toString(), hashLocales.entries.find { it.value == binding.editEstablecimiento.getSelectedItem() }?.key.toString(),
+                    binding.editVolumen.text.toString(), binding.editFechaLimite.text.toString(),binding.editTelefono.text.toString(),""))
+                viewModel.postSolicitud(solicitud, prefRepository?.getToken().toString())
+
+
+
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container,FragmentSolicitud())
                     ?.addToBackStack(null)
                     ?.commit();
+
             }
 
         }
-
-//        else{
-//            activity?.supportFragmentManager?.beginTransaction()
-//                ?.replace(R.id.container,FragmentSolicitud())
-//                ?.addToBackStack(null)
-//                ?.commit();
-//
-//        }
-
-
-
 
 
         //val listaEstablecimientos = arrayListOf<Spinner>(AdapterLocales.)
