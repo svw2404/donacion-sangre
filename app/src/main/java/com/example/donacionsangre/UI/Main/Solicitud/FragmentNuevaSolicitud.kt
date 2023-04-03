@@ -22,10 +22,12 @@ import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
 import com.example.donacionsangre.adapter.AdapterLocales
+import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentNuevaSolicitudBinding
 import java.util.*
 
 class FragmentNuevaSolicitud : Fragment() {
+    var prefRepository: PrefRepository? = null
     lateinit var binding: FragmentNuevaSolicitudBinding
     lateinit var context3: Context
     val listaLocales = arrayListOf("")
@@ -51,6 +53,7 @@ class FragmentNuevaSolicitud : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
         (activity as AppCompatActivity).supportActionBar?.title = "Generar Nueva solicitud"
         val listaSangre = arrayOf("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
