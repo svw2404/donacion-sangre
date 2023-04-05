@@ -84,7 +84,7 @@ class AdapterSolicitudes(
                 holder.ImagenBasurero_Rosado.visibility=View.VISIBLE
 
                 holder.ImagenBasurero_Rosado.setOnClickListener{
-                    viewModelSolicitud?.eliminarSolicitud(prefRepository?.getToken()!!, item.id)
+                    viewModelSolicitud?.eliminarSolicitud(prefRepository?.getToken().toString(), item.id)
                     if (context.imgNoCheck.visibility == View.VISIBLE){
                         viewModelSolicitud?.getSolicitudes()
                     }

@@ -13,8 +13,8 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Mai.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
-import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Registro.model.Registro
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentRegistroBinding

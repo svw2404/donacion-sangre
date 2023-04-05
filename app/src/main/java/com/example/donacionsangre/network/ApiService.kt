@@ -14,6 +14,8 @@ import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
 
 import com.example.donacionsangre.UI.Main.Perfil.model.Info
+import com.example.donacionsangre.UI.Main.Solicitud.model.NuevaSolicitud
+import com.example.donacionsangre.UI.Main.Solicitud.model.NuevaSolicitudResponse
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
@@ -40,8 +42,8 @@ interface ApiService {
     @POST("editar-perfil/")
     fun putInfo(@Header("Authorization") authorization: String, @Body user: Editar): Call<EditarResponse>
 
-    @POST("")
-    fun postSolicitud(@Header("Authorization") authorization: String, @Body data:ArrayList<Solicitud>): Call<SolicitudesResponse>
+    @POST("solicitudes/")
+    fun postSolicitud(@Header("Authorization") authorization: String, @Body data:NuevaSolicitud): Call<NuevaSolicitudResponse>
 
 
     @GET("user/")

@@ -13,6 +13,10 @@ data class Solicitud(
     @SerializedName("volumenes_necesarios") var volumenes_necesarios:String,
     @SerializedName("fecha_limite") var fecha_limite: String,
     @SerializedName("solicitud") var solicitud: String,
+    @SerializedName("tipo_sangre") var tipo_sangre: Int,
+    @SerializedName("creado_por") var creado_por: String,
+    @SerializedName("id") var id: Int,
+
 
 ):Serializable
 

@@ -1,4 +1,7 @@
-package com.example.donacionsangre.UI.Main.Perfil
+package com.example.donacionsangre.UI.Mai
+
+import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfilViewModel
+
 
 
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
@@ -75,7 +78,7 @@ class FragmentPerfil : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProvider(this).get(FragmentPerfilViewModel::class.java)
-        if (!(prefRepository?.getToken().equals("") || prefRepository?.getToken().equals("null"))){
+        if (!(prefRepository?.getToken()?.equals("") == true || prefRepository?.getToken()?.equals("null") == true)){
             viewModel.getInfo(prefRepository?.getToken().toString())
         }
         viewModel.info.observe(viewLifecycleOwner, Observer {

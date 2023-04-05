@@ -8,6 +8,8 @@ import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.UI.Main.Mapa.model.LocalesResponse
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
+import com.example.donacionsangre.UI.Main.Solicitud.model.NuevaSolicitud
+import com.example.donacionsangre.UI.Main.Solicitud.model.NuevaSolicitudResponse
 import com.example.donacionsangre.UI.Main.Solicitud.model.Solicitud
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import com.example.donacionsangre.network.Api
@@ -39,22 +41,22 @@ class FragmentNuevaSolicitudViewModel : ViewModel() {
         })
     }
 
-    val sol_info = MutableLiveData<ArrayList<Solicitud>>()
+    val sol_info = MutableLiveData<NuevaSolicitud>()
 
-    fun postSolicitud(data: ArrayList<Solicitud>, token: String) {
+    fun postSolicitud(data: NuevaSolicitud, token: String) {
         val response = Api.retrofitService.postSolicitud("Bearer " + token, data)
-        response.enqueue(object: Callback<SolicitudesResponse> {
+        response.enqueue(object: Callback<NuevaSolicitudResponse> {
 
             override fun onResponse(
-                call: Call<SolicitudesResponse>,
-                response: Response<SolicitudesResponse>
+                call: Call<NuevaSolicitudResponse>,
+                response: Response<NuevaSolicitudResponse>
             ) {
                 println(response.body()?.data)
                 if(response.body()?.data != null) {
                     sol_info.value = response.body()?.data
                 }
             }
-            override fun onFailure(call: Call<SolicitudesResponse>, t: Throwable) {
+            override fun onFailure(call: Call<NuevaSolicitudResponse>, t: Throwable) {
                 println(t)
             }
         })
