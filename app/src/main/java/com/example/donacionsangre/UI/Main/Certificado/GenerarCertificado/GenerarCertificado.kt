@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.Model.GenerarCertiResponse
 import com.example.donacionsangre.databinding.FragmentGenerarCertificadoBinding
 import java.util.Calendar as Calendar1
 
@@ -69,11 +70,11 @@ class GenerarCertificado : Fragment() {
             }
             else {
                 binding.editTextDate.error=null
-                Toast.makeText(context4, "No puede crear otro certificado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context4, "Felicidades", Toast.LENGTH_SHORT).show()
 
-
-                viewModel.setCertificadoss(txtfecha.text.toString(),
-                    hashLocales.entries.find { it.value == camposlocales?.getSelectedItem() }?.key!!
+                val objeto_datos = GenerarCertiResponse(txtfecha.text.toString(),
+                hashLocales.entries.find { it.value == camposlocales?.getSelectedItem() }?.key!!)
+                viewModel.setCertificadoss(objeto_datos
                 )
             }
         }

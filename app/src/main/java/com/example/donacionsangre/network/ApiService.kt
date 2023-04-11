@@ -47,7 +47,7 @@ interface ApiService {
     @GET("locales")
     fun getLocales(): Call<LocalesResponse>
     @POST("certificados")
-    fun setCertificados(@Body certificado: GenerarCertiResponse):Call<Message>
+    fun setCertificados(@Header("Authorization") authorization: String,@Body certificado: GenerarCertiResponse):Call<Message>
     @GET("certificados?desc=1")
     fun getCertificados(@Header("Authorization")authorization: String): Call<CertificadosResponse>
     @POST("login")

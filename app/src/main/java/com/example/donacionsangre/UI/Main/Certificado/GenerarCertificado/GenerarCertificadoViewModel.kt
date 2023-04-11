@@ -38,9 +38,8 @@ class GenerarCertificadoViewModel : ViewModel() {
         })
     }
 
-    fun setCertificadoss(fecha: String, local_donacion_id: Int){
-        val response = Api.retrofitService.setCertificados(GenerarCertiResponse(fecha, local_donacion_id
-        ))
+    fun setCertificadoss(datos:GenerarCertiResponse){
+        val response = Api.retrofitService.setCertificados("Bearer 314|1rhVRmcTTWbp2ak0zRA0VLfwigUNutiuk5IlfFOg",datos)
         response.enqueue(object: Callback<Message>{
             override fun onResponse(
                 call: Call<Message>,

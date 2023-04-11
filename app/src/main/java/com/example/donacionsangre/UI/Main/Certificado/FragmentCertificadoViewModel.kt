@@ -19,7 +19,7 @@ class FragmentCertificadoViewModel : ViewModel(){
         get() = _Certificados
 
     fun getCertificados() {
-        val response = Api.retrofitService.getCertificados("Bearer 218|KHMwMB1d1LGNTqLIUHb4UtBLs0FgNuSLnKU3BqLA")
+        val response = Api.retrofitService.getCertificados("Bearer 314|1rhVRmcTTWbp2ak0zRA0VLfwigUNutiuk5IlfFOg")
         response.enqueue(object: Callback<CertificadosResponse> {
 
             override fun onResponse(
