@@ -1,13 +1,11 @@
 package com.example.donacionsangre.UI.Main.Mapa
 
 
-import android.app.AlertDialog
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.*
 import androidx.fragment.app.Fragment
 import android.widget.RelativeLayout
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
@@ -41,7 +39,10 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
         savedInstanceState: Bundle?
     ): View {
         super.onCreate(savedInstanceState)
+
         binding = FragmentMapaBinding.inflate(inflater,container,false)
+        (activity as AppCompatActivity).supportActionBar?.setCustomView(R.layout.nombreactionbarmapa)
+//        val buttonVerMas: Button =
         configureMaps(savedInstanceState)
         return binding.root
     }
@@ -98,6 +99,8 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         var fr = getFragmentManager()?.beginTransaction()
         fr?.replace(R.id.container, Recomendaciones3())
+        fr?.addToBackStack(FragmentMapa().toString())
+        (activity as AppCompatActivity).supportActionBar?.setCustomView(R.layout.nombreactionbarrecomendaciones)
         fr?.commit()
         return true
     }
