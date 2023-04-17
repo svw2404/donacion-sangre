@@ -70,29 +70,14 @@ class FragmentRegistro : Fragment() {
             else{
                 success = true
             }
-            if (validateEmail(binding.email2.text.toString())) {
-                //var login: Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-                msg = "El email ingresado es: ${binding.email2?.text} y la password es: ${binding.contraseA.editText?.text}"
-                //Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
-                println(msg)
-            } else {
-                msg = "El email ingresado no es correcto"
-                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
-                println(msg)
-            }
 
             var sexo = if (binding.sexo.selectedItem.toString() == "Masculino") {
                 "M"
-            } else {
+            } else if (binding.sexo.selectedItem.toString() == "Femenino") {
                 "F"
-            }
+            } else {""}
+
             println(sexo)
-            //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-            //var obj = Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-            //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-
-
-
 
             var registro = Registro(
                 binding.nombres.text.toString(),
@@ -103,7 +88,37 @@ class FragmentRegistro : Fragment() {
                 sexo,
                 binding.cedula.text.toString()
             )
+
+
+
             viewModel.enviarRegistro(registro)
+
+
+            if (validateEmail(binding.email2.text.toString()) && viewModel.registroResponse.value?.status != null) {
+                //var login: Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+                msg = "El email ingresado es: ${binding.email2?.text} y la password es: ${binding.contraseA.editText?.text}"
+                //Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+                println(msg)
+            }
+
+            else {
+                msg = "Cuenta ya existente"
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
+                println(msg)
+            }
+
+
+
+
+
+            //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            //var obj = Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+
+
+
+
+
             /*if(success){
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container, FragmentPerfil())?.commitNow()

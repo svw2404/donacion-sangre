@@ -4,8 +4,9 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 data class LoginResponse(
-    @SerializedName("token") val token: String,
+    @SerializedName("status") val status: Boolean?,
     @SerializedName("message") val message: String,
+    @SerializedName("token") val token: String?,
     @SerializedName("user") val user: User?
 ): Serializable
 data class User(

@@ -24,9 +24,12 @@ class FragmentLoginViewModel : ViewModel() {
                 response: Response<LoginResponse>
             ) {
 
-                val login_objeto = LoginResponse(response.body()?.token.toString(),response.body()?.message.toString(),
+                val login_objeto = LoginResponse(
+                    response.body()?.status,
+                    response.body()?.message.toString(),
+                    response.body()?.token.toString(),
                     response.body()?.user)
-
+                println("LOGIN" + login_objeto)
                     //logins.value = response.body()?.email
 //                    println("EmailEmail enviado: ${response.body()?.token}, Pass enviada: ${response.body()?.password}")
                     println("token: ${response.body()?.token}")
