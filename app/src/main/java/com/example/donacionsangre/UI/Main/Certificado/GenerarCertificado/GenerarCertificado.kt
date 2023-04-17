@@ -40,7 +40,7 @@ class GenerarCertificado : Fragment() {
         binding= FragmentGenerarCertificadoBinding.inflate(inflater, container, false)
         (activity as AppCompatActivity).supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
         (activity as AppCompatActivity).supportActionBar?.title = "Generar Certificado"
-//        (activity as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        (activity as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
         txtfecha=binding.editTextDate.findViewById(R.id.editTextDate)
         dpfecha=binding.dpfecha.findViewById(R.id.dpfecha)
         camposlocales=binding.spgenerarcertis.findViewById(R.id.spgenerarcertis)
@@ -95,8 +95,6 @@ class GenerarCertificado : Fragment() {
             var adaptadorLocales: ArrayAdapter<String> =
                 ArrayAdapter(context4, android.R.layout.simple_spinner_item, listaLocales)
             binding.spgenerarcertis?.adapter = adaptadorLocales
-
-            //viewModel.setCertificados(txtfecha.text.toString(), binding.spgenerarcertis?.id!!)
         })
     }
     override fun onAttach(context: Context) {
@@ -104,8 +102,3 @@ class GenerarCertificado : Fragment() {
         this.context4= context
     }
 }
-
-/*viewModel.locales.value?.forEachIndexed {index, element ->
-                hashLocales.put(index,element.local_donacion)
-                listaLocales.add(hashLocales.get(index).toString())
-            }*/
