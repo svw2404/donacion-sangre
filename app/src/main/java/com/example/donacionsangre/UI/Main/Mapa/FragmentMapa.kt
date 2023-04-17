@@ -1,15 +1,20 @@
 package com.example.donacionsangre.UI.Main.Mapa
 
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.*
 import androidx.fragment.app.Fragment
 import android.widget.RelativeLayout
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones3
+import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.databinding.FragmentMapaBinding
 import com.example.donacionsangre.databinding.FragmentRecomendaciones3Binding
@@ -124,7 +129,7 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
         }
     }
     fun onAlertDialog(marker: Marker, local: ArrayList<Locales>?) {
-        val builder = AlertDialog.Builder(context)
+        val builder = AlertDialog.Builder(requireContext())
         if (local != null) {
             for(i in 0 until local.size){
                 println(local.get(i))
