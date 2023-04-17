@@ -61,8 +61,8 @@ class FragmentNuevaSolicitud : Fragment() {
         prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
         (activity as AppCompatActivity).supportActionBar?.title = "Generar Nueva solicitud"
-        for (i in hashSangre){
-            listaSangre.add(i.toString())
+        for ((i,v) in hashSangre){
+            listaSangre.add(v.toString())
         }
 
         var nuevaSolicitud = FragmentSolicitud()

@@ -162,7 +162,7 @@ class FragmentRegistro : Fragment() {
         viewModel = ViewModelProvider(this).get(FragmentRegistroViewModel::class.java)
         viewModel.registroResponse.observe(viewLifecycleOwner, Observer {
             if(it.status.equals("true")){
-                prefRepository?.setToken(viewModel.registroResponse.value?.token)
+                viewModel.registroResponse.value?.token?.let { it1 -> prefRepository?.setToken(it1) }
                 println("TOKENNNN:"+ viewModel.registroResponse.value?.token)
                 activity?.supportFragmentManager?.beginTransaction()
                     ?.replace(R.id.container, FragmentPerfil())?.commitNow()
