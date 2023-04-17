@@ -19,7 +19,7 @@ class FragmentCertificadoViewModel : ViewModel(){
         get() = _Certificados
 
     fun getCertificados() {
-        val response = Api.retrofitService.getCertificados("Bearer 218|KHMwMB1d1LGNTqLIUHb4UtBLs0FgNuSLnKU3BqLA")
+        val response = Api.retrofitService.getCertificados("Bearer 314|1rhVRmcTTWbp2ak0zRA0VLfwigUNutiuk5IlfFOg")
         response.enqueue(object: Callback<CertificadosResponse> {
 
             override fun onResponse(
@@ -37,22 +37,4 @@ class FragmentCertificadoViewModel : ViewModel(){
         })
     }
 
-    /*fun putInfos(user: Editar) {
-        val response = Api.retrofitService.putInfo("Bearer 214|FRRv0VSo0DuJytqzUjfmYsGpa4VtwMtsQZVYpfwK", user)
-        response.enqueue(object: Callback<EditarResponse> {
-
-            override fun onResponse(
-                call: Call<EditarResponse>,
-                response: Response<EditarResponse>
-            ) {
-                println(response.body()?.user)
-                if(response.body()?.user != null) {
-                    datos_info.value = response.body()?.user
-                }
-            }
-            override fun onFailure(call: Call<EditarResponse>, t: Throwable) {
-                println(t)
-            }
-        })
-    }*/
 }

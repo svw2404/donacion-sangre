@@ -5,18 +5,16 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.*
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.RelativeLayout
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.donacionsangre.R
-import com.example.donacionsangre.UI.Main.Mapa.model.Locales
 import com.example.donacionsangre.adapter.AdapterLocales
 import com.example.donacionsangre.databinding.FragmentMapaBinding
+import com.example.donacionsangre.databinding.FragmentRecomendaciones3Binding
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
@@ -84,6 +82,7 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
                 (binding.mapViewFragment.findViewById<View>(Integer.parseInt("1"))?.parent as View).findViewById<View>(
                     Integer.parseInt("2")
                 )
+            setHasOptionsMenu(true)
             val rlp = locationButton.layoutParams as RelativeLayout.LayoutParams
             rlp.addRule(RelativeLayout.ALIGN_PARENT_TOP, RelativeLayout.TRUE)
             rlp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0)
@@ -92,7 +91,19 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
             e.printStackTrace()
         }
     }
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.mapa, menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        var fr = getFragmentManager()?.beginTransaction()
+        fr?.replace(R.id.container, Recomendaciones3())
+        fr?.commit()
+        return true
+    }
     private fun createMarker() {
+
+
         viewModel.locales.value?.forEach {local ->
             val latLng = LatLng(local.latitud.toDouble(), local.longitud.toDouble())
             val marker = map.addMarker(MarkerOptions().position(latLng).icon(BitmapDescriptorFactory.fromResource(R.drawable.hospital)))
@@ -145,8 +156,7 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
             )
         }
 
-    }
-    //        map.animateCamera(
+//        map.animateCamera(
 //            CameraUpdateFactory.newLatLngZoom(cantaro, 14f),
 //            4000,
 //            null
@@ -156,4 +166,5 @@ class FragmentMapa : Fragment(), OnMapReadyCallback {
 //            4000,
 //            null
 //        )
+    }
 }

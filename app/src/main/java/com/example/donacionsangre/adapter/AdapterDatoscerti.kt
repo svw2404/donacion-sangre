@@ -37,12 +37,11 @@ class AdapterDatoscerti(
 
         val item = dataset2?.get(position)
         if (item!=null){
-                hasmaplocales.get(item.local_donacion)?.let { holder.textViewestablecimiento.text =
-                    it }
-                holder.textViewnombre.text =  ""
-                holder.textViewapellido.text =  ""
-                holder.textViewsexo.text =  ""
-                holder.textViewnroci.text =  ""
+            holder.textViewestablecimiento.text = item.local_donacion
+                holder.textViewnombre.text = item.user.name
+                holder.textViewapellido.text =  item.user.surname
+                holder.textViewsexo.text = item.user.sexo
+                holder.textViewnroci.text = item.user.nroCedula
                 holder.textViewfechadon.text =  item.fecha
         }
 //

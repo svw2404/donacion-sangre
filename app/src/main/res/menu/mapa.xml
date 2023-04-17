@@ -3,7 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/btnrecomendaciones"
-        android:icon="@android:drawable/ic_dialog_info"
+        android:icon="@drawable/error_48px"
         android:title="TODO"
         app:showAsAction="always"/>
+    <item
+        android:id="@+id/btnsalir"
+        android:title="TODO"
+        app:showAsAction="always"
+        android:visible="false"/>
 </menu>
