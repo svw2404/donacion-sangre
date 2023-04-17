@@ -9,13 +9,13 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Mai.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
 import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.FragmentRecuperarContra
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLoginViewModel
 import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
-import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentLoginBinding
 import java.util.regex.Pattern

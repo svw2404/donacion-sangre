@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:id="@+id/Login"
     android:background="#E9EDED">
+    tools:context=".UI.Main.Login.FragmentLogin">
 
 
     <TextView

@@ -15,13 +15,11 @@ import com.example.donacionsangre.UI.Main.Registro.model.RegistroResponse
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
 import com.example.donacionsangre.UI.Main.Perfil.model.Info
-
 import com.example.donacionsangre.UI.Main.Solicitud.model.SolicitudesResponse
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
@@ -41,6 +39,9 @@ interface ApiService {
 
     @POST("editar-perfil/")
     fun putInfo(@Header("Authorization") authorization: String, @Body user: Editar): Call<EditarResponse>
+
+    @POST("solicitudes/")
+    fun postSolicitud(@Header("Authorization") authorization: String, @Body data:NuevaSolicitud): Call<NuevaSolicitudResponse>
 
 
     @GET("user/")

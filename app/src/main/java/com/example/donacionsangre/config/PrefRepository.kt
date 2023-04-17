@@ -45,8 +45,13 @@ class PrefRepository(val context: Context) {
         msg?.let { TOKEN.put(it) }
     }
 
-    fun getToken() = TOKEN.getString()
-
+    fun getToken() {
+        if (TOKEN != null){
+            TOKEN.getString()
+        }
+        else{
+        }
+    }
     fun setID(msg: String?) {
         msg?.let { ID.put(it)}
     }

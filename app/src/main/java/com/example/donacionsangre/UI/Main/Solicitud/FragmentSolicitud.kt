@@ -78,11 +78,11 @@ class FragmentSolicitud : Fragment() {
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.menu_mas, menu)
     }
-    /*override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
         var fr = getFragmentManager()?.beginTransaction()
         fr?.replace(R.id.container, FragmentNuevaSolicitud())
         fr?.commit()
         return true
-    }*/
+    }
 
 }
