@@ -9,8 +9,13 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.example.donacionsangre.R
+import com.example.donacionsangre.UI.Mai.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Perfil.Login.model.Login
 import com.example.donacionsangre.UI.Main.Perfil.Login.olvidaste_contra.FragmentRecuperarContra
-import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
+import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLoginViewModel
+import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
+import com.example.donacionsangre.UI.Main.Solicitud.FragmentSolicitudViewModel
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentLoginBinding
 import java.util.regex.Pattern
@@ -32,8 +37,12 @@ class FragmentLogin : Fragment() {
 
         prefRepository = context?.let { PrefRepository(it) }
 
+
         binding.registrarse.setOnClickListener{
-            Toast.makeText(activity, "boton registrarse apretado", Toast.LENGTH_SHORT).show()
+            //Toast.makeText(activity, "boton registrarse apretado", Toast.LENGTH_SHORT).show()
+            //println("Boton registrarse apretado")
+            activity?.supportFragmentManager?.beginTransaction()
+                ?.replace(R.id.container, FragmentRegistro())?.commit()
         }
 
         binding.olvidastePass.setOnClickListener{
@@ -46,20 +55,25 @@ class FragmentLogin : Fragment() {
 
 
         binding.iniciarSesion.setOnClickListener{
-
-            if(validateEmail(binding.email.editText?.text.toString())){
+            viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+            if(validateEmail(binding.email.editText?.text.toString()) && viewModel.logins.value?.status != null){
                 //var login: Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
                 var msg = "El email ingresado es: ${binding.email.editText?.text} y la password es: ${binding.contraseA.editText?.text}"
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 println(msg)
-            }else{
+            }
+
+
+            /*else{
                 msg = "El email ingresado no es correcto"
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 println(msg)
-            }
+            }*/
+
+
             //viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
             //var obj = Login(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
-            viewModel.enviarDatosLogin(binding.email.editText?.text.toString(), binding.contraseA.editText?.text.toString())
+
         }
 
 //        println("TOKEN:" + prefRepository?.getToken().toString())
@@ -81,7 +95,7 @@ class FragmentLogin : Fragment() {
 
             val token = viewModel.logins.value?.token
 //            prefRepository?.getToken()
-            if(token != null) {
+            if(token != null && token != "null") {
                 prefRepository?.setToken(viewModel.logins.value?.token.toString())
 
                 activity?.supportFragmentManager?.beginTransaction()

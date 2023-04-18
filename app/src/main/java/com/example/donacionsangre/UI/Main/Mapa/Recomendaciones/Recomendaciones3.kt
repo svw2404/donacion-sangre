@@ -20,6 +20,7 @@ class Recomendaciones3 : Fragment() {
         // Inflate the layout for this fragment
         binding= FragmentRecomendaciones3Binding.inflate(inflater, container, false)
         (activity as AppCompatActivity).supportActionBar?.title = "Recomendaciones"
+        (activity as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
         return binding.root
     }
 

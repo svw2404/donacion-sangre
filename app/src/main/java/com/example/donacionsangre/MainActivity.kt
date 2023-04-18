@@ -5,13 +5,17 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
+import androidx.appcompat.app.ActionBar
 import androidx.fragment.app.Fragment
+import com.example.donacionsangre.UI.Mai.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
-import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones
-import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+
+
+import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones3
+
 import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
@@ -67,38 +71,20 @@ class MainActivity : AppCompatActivity() {
 
                     supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
-                    selectedFragment = FragmentPerfil()
-                    supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
-                    supportActionBar?.setCustomView(R.layout.nombreactionbarperfil)
-//                    supportActionBar?.setDisplayHomeAsUpEnabled(true)
-//                    selectedFragment = FragmentPerfil()
-                 //  supportActionBar?.title = "Timba";  // provide compatibility to all the versions
-                   // supportActionBar?.setCustomView(R.layout.action_bar);
-                    //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
-                    //supportActionBar?.title = "Donacion Sangre Paraguay"
-                    //supportActionBar?.
-                    //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
-                    //selectedFragment = FragmentLogin()
+
                      if (!(prefRepository?.getToken().toString().isEmpty())){
                          selectedFragment = FragmentPerfil()
-
-                         supportActionBar?.setCustomView(R.layout.action_bar);
-                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
-                         supportActionBar?.title = "Donacion Sangre Paraguay"
-                         //supportActionBar?.
-                         //supportActionBar?.setBackgroundDrawable(ColorDrawable(resources.getColor(R.color.white)));
-                         //selectedFragment = FragmentLogin()
-
+                         supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+                         supportActionBar?.setCustomView(R.layout.nombreactionbarperfil)
                      }
                      else{
                          selectedFragment = FragmentLogin()
                      }
 
-                    val actionBar = supportActionBar
-                    actionBar!!.title = "Perfil"
                 }
                 if (selectedFragment != null) {
-                    supportFragmentManager.beginTransaction().replace(R.id.container, selectedFragment).commit()
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.container, selectedFragment).commit()
                 }
                 true
             }
@@ -121,14 +107,13 @@ class MainActivity : AppCompatActivity() {
 //            super.onOptionsItemSelected(item)
 //        }
 //    }
-override fun onOptionsItemSelected(item: MenuItem): Boolean {
-    when (item.itemId) {
-        android.R.id.home -> {
-            supportFragmentManager.popBackStack()
-            return true
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            android.R.id.home -> {
+                supportFragmentManager.popBackStack()
+                return true
+            }
         }
+        return false
     }
-    return false
-}
-
 }

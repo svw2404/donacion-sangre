@@ -1,5 +1,6 @@
 package com.example.donacionsangre.UI.Main.Certificado
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.*
 import android.widget.ImageButton
@@ -27,21 +28,25 @@ class FragmentCertificado : Fragment(){
         super.onCreate(savedInstanceState)
     }
 
+    @SuppressLint("CommitTransaction")
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentCertificadoBinding.inflate(inflater,container,false)
         setHasOptionsMenu(true)
+        (activity as AppCompatActivity).supportActionBar?.setCustomView(R.layout.nombreactionbarcertificado)
         flechita=binding.flechita.findViewById(R.id.flechita)
         flechita.setOnClickListener{
             if(cont%2==0){
+
                 flechita.setImageResource(R.drawable.arrow2)
             } else{
                 flechita.setImageResource(R.drawable.arrow)
             }
             cont++
         }
+
         return binding.root
     }
 
@@ -66,6 +71,7 @@ class FragmentCertificado : Fragment(){
         fr?.replace(R.id.container, GenerarCertificado())
         fr?.addToBackStack(null)
         fr?.commit()
+        (activity as AppCompatActivity).supportActionBar?.setCustomView(R.layout.nombreactionbargenerar)
         return true
     }
 

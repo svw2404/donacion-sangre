@@ -7,7 +7,6 @@ import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.EditarResponse
 import com.example.donacionsangre.UI.Main.Perfil.model.Info
 
-import com.example.donacionsangre.databinding.FragmentPerfilBinding
 import com.example.donacionsangre.network.Api
 import retrofit2.Call
 import retrofit2.Callback
