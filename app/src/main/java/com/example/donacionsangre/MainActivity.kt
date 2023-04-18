@@ -1,19 +1,21 @@
 package com.example.donacionsangre
 
-//import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import androidx.appcompat.app.ActionBar
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.donacionsangre.UI.Mai.FragmentPerfil
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Mapa.FragmentMapa
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
+
+
 import com.example.donacionsangre.UI.Main.Mapa.Recomendaciones.Recomendaciones3
+
 import com.example.donacionsangre.UI.Main.Registro.FragmentRegistro
 
 //import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfil
@@ -59,7 +61,17 @@ class MainActivity : AppCompatActivity() {
                     selectedFragment = FragmentCertificado()
                     supportActionBar?.setCustomView(R.layout.nombreactionbarcertificado)
                    // supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+                    if (!(prefRepository?.getToken().toString().isEmpty())){
+                        selectedFragment = FragmentCertificado()
+                    }
+                    else{
+                        selectedFragment = FragmentLogin()
+                    }
+
+                    supportActionBar?.title= "Certificado"
                 } else if (itemId == R.id.Perfil) {
+
                      if (!(prefRepository?.getToken().toString().isEmpty())){
                          selectedFragment = FragmentPerfil()
                          supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
@@ -68,6 +80,7 @@ class MainActivity : AppCompatActivity() {
                      else{
                          selectedFragment = FragmentLogin()
                      }
+
                 }
                 if (selectedFragment != null) {
                     supportFragmentManager.beginTransaction()

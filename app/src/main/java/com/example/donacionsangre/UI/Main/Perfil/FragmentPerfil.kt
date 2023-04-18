@@ -6,16 +6,17 @@ import com.example.donacionsangre.UI.Main.Perfil.FragmentPerfilViewModel
 
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.FragmentEditarInfo
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Perfil.Login.FragmentLogin
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificadoViewModel
+import com.example.donacionsangre.UI.Main.Certificado.GenerarCertificado.GenerarCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Contrasena.FragmentCambiarContra
+import com.example.donacionsangre.UI.Main.Solicitud.FragmentNuevaSolicitud
 import com.example.donacionsangre.config.PrefRepository
 import com.example.donacionsangre.databinding.FragmentPerfilBinding
 
@@ -34,6 +35,7 @@ class FragmentPerfil : Fragment() {
     ): View? {
         prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentPerfilBinding.inflate(inflater, container, false)
+        setHasOptionsMenu(true)
         var cambiarContra = FragmentCambiarContra()
         var login = FragmentLogin()
         // var editarPerfil = FragmentEditarPerfil() (o como sea que le llames)
@@ -111,5 +113,16 @@ class FragmentPerfil : Fragment() {
 
         })
 
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.menuperfil, menu)
+    }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        var fr = getFragmentManager()?.beginTransaction()
+        fr?.replace(R.id.container, FragmentEditarInfo())
+        fr?.addToBackStack(null)
+        fr?.commit()
+        return true
     }
 }

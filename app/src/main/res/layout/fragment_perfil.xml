@@ -173,6 +173,7 @@
             android:layout_marginBottom="68dp"
             android:backgroundTint="@color/gray"
             android:text="Cerrar sesión"
+            android:background="@drawable/border_text_input"
             android:textAllCaps="false"
             android:textSize="20sp"
             app:cornerRadius="10dp"
