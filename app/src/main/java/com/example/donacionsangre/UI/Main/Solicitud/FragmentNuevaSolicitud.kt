@@ -13,6 +13,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.ActionBar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
@@ -60,7 +61,9 @@ class FragmentNuevaSolicitud : Fragment() {
     ): View? {
         prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentNuevaSolicitudBinding.inflate(inflater, container, false)
-        (activity as AppCompatActivity).supportActionBar?.title = "Generar Nueva solicitud"
+        (activity as AppCompatActivity).supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+        (activity as AppCompatActivity).supportActionBar?.title = "Nueva Solicitud"
+        (activity as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
         for ((i,v) in hashSangre){
             listaSangre.add(v.toString())
         }

@@ -4,12 +4,13 @@ import android.app.DatePickerDialog
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import android.widget.*
+import androidx.appcompat.app.ActionBar
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.donacionsangre.R
 import com.example.donacionsangre.UI.Main.Certificado.FragmentCertificado
 import com.example.donacionsangre.UI.Main.Perfil.Editar_Info.model.Editar
 import com.example.donacionsangre.config.PrefRepository
@@ -57,7 +58,8 @@ class FragmentEditarInfo : Fragment() {
     ): View? {
         prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentEditarInfoBinding.inflate(inflater, container, false)
-
+        (activity as AppCompatActivity).supportActionBar?.displayOptions = ActionBar.DISPLAY_SHOW_CUSTOM
+        (activity as AppCompatActivity).supportActionBar?.setDisplayHomeAsUpEnabled(true)
         name = binding.name
         surname = binding.surname
         sex = binding.spinner
@@ -223,6 +225,7 @@ class FragmentEditarInfo : Fragment() {
         viewModel = ViewModelProvider(this).get(FragmentEditarInfoViewModel::class.java)
 //        viewModel.putInfos()
     }
+
 }
 
 

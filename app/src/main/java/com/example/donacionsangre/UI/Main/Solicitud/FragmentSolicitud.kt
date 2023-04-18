@@ -6,6 +6,7 @@ import android.view.*
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -33,7 +34,7 @@ class FragmentSolicitud : Fragment() {
         prefRepository = context?.let { PrefRepository(it) }
         binding = FragmentSolicitudBinding.inflate(inflater,container,false)
         imgNoCheck = binding.imgNoCheck
-
+        (activity as AppCompatActivity).supportActionBar?.setCustomView(R.layout.nombreactionbarsolicitudes)
         var botonBasureroGris = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_gris)
         var botonBasureroRosado = binding.rvSolicitudes.findViewById<View>(R.id.img_basurero_rosado)
         binding.imgNoCheck.setOnClickListener() {
@@ -81,7 +82,9 @@ class FragmentSolicitud : Fragment() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         var fr = getFragmentManager()?.beginTransaction()
         fr?.replace(R.id.container, FragmentNuevaSolicitud())
+        fr?.addToBackStack(null)
         fr?.commit()
+        (activity as AppCompatActivity).supportActionBar?.setCustomView(R.layout.nombreactionbarnuevasoli)
         return true
     }
 
